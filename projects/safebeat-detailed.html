@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeBeat — Yuhang Sun</title>
+<meta name="claude:search" content="A design case study for SafeBeat, a wearable ECG monitor for older adults living alone. It walks through background research, a comparison of existing heart monitors, a day-in-the-life journey, form iterations, an Arduino and LSTM prototype, wear-test findings, and next steps, with an interactive heart-rate light simulator. Dark title band, then a calm reading column with mint accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../case.css">
+<style>:root{--hue:#2fb58c;--bd:#dff2ea}.chead{--hue:#5fd3b0}</style>
+</head>
+<body>
+
+<header class="chead">
+  <nav class="cn" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#work">Work</a><a href="../index.html#research">Research</a><a href="../index.html#about">About</a></span></nav>
+  <div class="wrap">
+    <p class="kick">Wearable health · Product design · 2024</p>
+    <h1>SafeBeat</h1>
+    <p class="q">How might older adults living alone check on their heart, anytime, without a trip to the clinic?</p>
+    <div class="hero-img"><img src="../assets/pf/sb-scene.jpg" alt="Older adults laughing around a table, one wearing a slim SafeBeat patch on the upper chest"></div>
+  </div>
+</header>
+<div class="meta"><dl>
+  <div><dt>Year</dt><dd>2024</dd></div>
+  <div><dt>Context</dt><dd>Independent project</dd></div>
+  <div><dt>Team</dt><dd>Solo</dd></div>
+  <div><dt>Methods</dt><dd>Journey mapping, persona, form iteration, Arduino, LSTM</dd></div>
+  <div><dt>Status</dt><dd>Concept with a working ECG prototype</dd></div>
+</dl></div>
+
+<div class="cbody"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#why">Why</a><a href="#gap">Existing monitors</a><a href="#users">Users</a><a href="#form">Form</a><a href="#build">Build</a><a href="#try">Try the lights</a><a href="#test">Wear tests</a><a href="#outcome">Outcome</a><a href="#next">Next</a>
+  </nav>
+  <div>
+    <section class="cs" id="why">
+      <p class="lab">Why</p>
+      <h2>Heart risk rises with age, and many older adults face it alone</h2>
+      <p>This project started with my grandparents, who live with heart conditions. Many older adults have similar problems, but their children cannot always be nearby. I wanted a monitor they could check at any moment and share with family, without needing a clinic visit to know whether something is wrong.</p>
+      <div class="stats">
+        <div class="stat"><b>20.5M</b><span>deaths from cardiovascular disease in 2021, about one third of all deaths worldwide</span></div>
+        <div class="stat"><b>75%</b><span>of adults aged 60–79 have some form of cardiovascular disease</span></div>
+        <div class="stat"><b>86%</b><span>of adults aged 80 and over</span></div>
+      </div>
+      <p class="src">Figures as gathered in my 2024 background research; incidence rises from 40% at ages 40–59.</p>
+    </section>
+
+    <section class="cs" id="gap">
+      <p class="lab">Existing monitors</p>
+      <h2>Accurate monitors are hard to use, and easy ones are not accurate</h2>
+      <p>I compared the three main ways people check heart rhythm today on portability, accuracy, usability, affordability, and professional reliability.</p>
+      <table class="cmp">
+        <thead><tr><th>Method</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr></thead>
+        <tbody>
+          <tr><td>Clinical ECG</td><td>Measures electrical impulses from heart muscle contraction</td><td>Real-time, versatile, high accuracy</td><td>Complicated to use; clinic-bound</td></tr>
+          <tr><td>PPG (smartwatch)</td><td>Reads blood flow through light absorption and reflection</td><td>Portable, real-time, easy to use</td><td>Limited accuracy; not diagnostic</td></tr>
+          <tr><td>Holter monitor</td><td>Records heart activity continuously over a day or more</td><td>Portable, continuous</td><td>Needs a professional to interpret</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:18px"><b>Opportunity:</b> an ECG-grade signal in a form as simple as a smartwatch, with automated analysis that turns the signal into something an older user can understand.</p>
+      <figure class="fig"><img src="../assets/pf/sb-compare.jpg" alt="Radar charts comparing ECG, PPG and Holter monitors on portability, accuracy, usability, affordability and professionalism" loading="lazy"><figcaption>Original comparison board.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="users">
+      <p class="lab">Users</p>
+      <h2>The worry is not one event; it runs through the whole day</h2>
+      <p>I mapped a typical day for a persona: a 68-year-old retiree with an underlying condition who walks every morning and follows health programmes. Anxiety at night, helplessness at the hospital, and fatigue from long check-ups run through the whole day.</p>
+      <ol class="steps" style="--n:5">
+        <li><b>Early morning</b>Slept badly; anxious. Needs reminders about how the body did overnight.</li>
+        <li><b>Morning</b>Goes to hospital for a check-up; feels a lack of control over their own health.</li>
+        <li><b>Noon</b>Doctor re-measures; tired and impatient with a complicated process.</li>
+        <li><b>Afternoon</b>Check-up runs long, no time to cook; fatigue.</li>
+        <li><b>Evening</b>Feels tired while cleaning; daily worry about health.</li>
+      </ol>
+      <p style="margin-top:22px">These moments became four design requirements:</p>
+      <ul>
+        <li><b>Automated monitoring</b> that starts on wearing, with no setup steps.</li>
+        <li><b>Portable</b> enough to wear all day, like a watch or arm band.</li>
+        <li><b>Soft, flexible materials</b> that do not press on fragile older skin.</li>
+        <li><b>Automated analysis and alerts</b> that explain results instead of showing raw data.</li>
+      </ul>
+      <figure class="fig"><img src="../assets/pf/sb-journey.jpg" alt="User journey map across five times of day with behaviour, goals, emotion curve, and pain points" loading="lazy"><figcaption>Journey map: behaviour, goals, emotion, and pain points across a day.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="form">
+      <p class="lab">Form</p>
+      <h2>Three shapes to find one that is safe, wearable, and readable by touch</h2>
+      <div class="pairs">
+        <div class="pair"><div><small>Version 1 · rectangle on a strap</small>Users could not tell which way was up once it was on the body.</div><div><small>Change</small>Add a shape that shows direction.</div></div>
+        <div class="pair"><div><small>Version 2 · irregular triangle</small>Direction was clear, but the triangle fell off easily and did not sit in the right place.</div><div><small>Change</small>Return to a long, rounded form that follows the chest.</div></div>
+        <div class="pair"><div><small>Version 3 · rounded bar</small>Smooth edges feel less aggressive and safer to older users. A raised heart faces the heart, so front and back are clear by touch.</div><div><small>Result</small>Replaceable electrode pads for hygiene and long-term use.</div></div>
+      </div>
+      <div class="two">
+        <figure class="fig"><img src="../assets/pf/sb-sketch.jpg" alt="Sketches of a rectangular strap device, orientation confusion, and shape explorations" loading="lazy"><figcaption>Early sketches: orientation confusion led to shape studies.</figcaption></figure>
+        <figure class="fig"><img src="../assets/pf/sb-iterate.jpg" alt="Triangle device render with notes that it falls off, then a rounded bar sketch" loading="lazy"><figcaption>Triangle to rounded bar.</figcaption></figure>
+      </div>
+      <div class="two">
+        <figure class="fig"><img src="../assets/pf/sb-exploded.jpg" alt="Exploded view of the device layers and two electrode pads" loading="lazy"><figcaption>Exploded view: shell, board, and replaceable electrode pads.</figcaption></figure>
+        <figure class="fig"><img src="../assets/pf/sb-render.jpg" alt="Final rounded SafeBeat device with power button, status dots, and raised heart" loading="lazy"><figcaption>Final form, modelled in Rhino and rendered in KeyShot.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs" id="build">
+      <p class="lab">Build</p>
+      <h2>A working ECG loop: sensor, model, and three lights</h2>
+      <p>I built the signal path on an Arduino with an ECG sensor board and test patch, and trained an LSTM classifier on the PhysioNet Challenge dataset to separate normal from abnormal rhythms.</p>
+      <ol class="steps" style="--n:4">
+        <li><b>Read</b>Wearable patch captures the ECG signal</li>
+        <li><b>Transmit</b>Signal sent over Bluetooth</li>
+        <li><b>Classify</b>LSTM trained on PhysioNet Challenge data</li>
+        <li><b>Show</b>Green normal, yellow attention, red warning</li>
+      </ol>
+      <div class="two">
+        <figure class="fig"><img src="../assets/pf/sb-board.jpg" alt="ECG analysis test board with testing patch and switch" loading="lazy"><figcaption>ECG test board, patch, and switch.</figcaption></figure>
+        <figure class="fig"><img src="../assets/pf/sb-leds.jpg" alt="Arduino breadboards lighting red, green, and yellow LEDs" loading="lazy"><figcaption>Arduino demo of the three status lights.</figcaption></figure>
+      </div>
+      <figure class="fig"><img src="../assets/pf/sb-demo.jpg" alt="Yuhang testing the patch on her upper arm while watching the signal on a laptop" loading="lazy"><figcaption>Testing the patch on myself while reading the live signal.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="try">
+      <p class="lab">Try the lights</p>
+      <h2>Drag the heart rate to see what the wearer would see</h2>
+      <p>A simplified illustration of the status logic using resting heart-rate ranges from my research: below 60 is bradycardia, above 100 is tachycardia.</p>
+      <div style="margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;align-items:center">
+        <canvas id="ecg" style="width:100%;height:150px;display:block" aria-label="Animated ECG trace at the selected heart rate"></canvas>
+        <div style="text-align:center">
+          <div id="led" style="width:64px;height:64px;border-radius:50%;margin:0 auto;background:#2fb58c;box-shadow:0 0 28px #2fb58c"></div>
+          <p id="ledTxt" style="font-size:14px;margin-top:10px;font-weight:500">Normal</p>
+        </div>
+      </div>
+      <div class="ctl"><label for="bpm">Heart rate</label><input type="range" id="bpm" min="40" max="150" step="1" value="72"><output id="bpmOut" style="font-variant-numeric:tabular-nums">72 bpm</output></div>
+      <p class="src">Illustration only. The prototype's lights followed the model's classification, not fixed thresholds.</p>
+    </section>
+
+    <section class="cs" id="test">
+      <p class="lab">Wear tests</p>
+      <h2>Two problems surfaced once the prototype was worn</h2>
+      <div class="pairs">
+        <div class="pair"><div><small>Problem</small>The automated analysis misjudged some normal heart rates as abnormal.</div><div><small>Response</small>Improve the heart-rate information by bringing in more data for the model.</div></div>
+        <div class="pair"><div><small>Problem</small>The patch loosened after a period of wear.</div><div><small>Response</small>Explore other fixation methods; an arm band held the device securely and kept the status in view.</div></div>
+      </div>
+      <figure class="fig"><img src="../assets/pf/sb-armband.jpg" alt="Sketches of a wrist and arm band holding the device" loading="lazy"><figcaption>Arm band alternative after the patch loosened.</figcaption></figure>
+      <p class="src">Number of wear testers and how often misjudgments occurred: <span class="lab-tag">to be added</span></p>
+    </section>
+
+    <section class="cs" id="outcome">
+      <p class="lab">Outcome</p>
+      <h2>A patch for the wearer, an app for the family</h2>
+      <p>In the morning the wearer checks how they slept; in the afternoon they wear it out; in the evening their children see the day's status in the app and talk with them about it.</p>
+      <figure class="fig"><img src="../assets/pf/sb-app.jpg" alt="Companion app screens showing heart rate history and personalised data" loading="lazy"><figcaption>Companion app for the wearer and family.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="next">
+      <p class="lab">Next</p>
+      <h2>What I would do next</h2>
+      <ul>
+        <li>Add a vibration module so alerts do not depend on seeing the light.</li>
+        <li>Adapt the analysis model to each wearer's own baseline over time.</li>
+        <li>Run the analysis in real time on the device to cut processing delay.</li>
+        <li>Report detection accuracy on held-out records, and test the fit with older adults themselves. <span class="lab-tag">draft — confirm</span></li>
+      </ul>
+    </section>
+  </div>
+</div></div>
+
+<div class="next"><a href="../index.html#work">← All work</a><a href="gazecook.html">Next: GazeCook →</a></div>
+
+<script>
+{
+const cv = document.getElementById('ecg'), c = cv.getContext('2d'), r = document.getElementById('bpm'), o = document.getElementById('bpmOut'), led = document.getElementById('led'), lt = document.getElementById('ledTxt');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W = 0, H = 0, t0 = performance.now();
+function size(){ const d = Math.min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); }
+function beat(p){ /* p in [0,1): one cardiac cycle */
+  const g = (x, m, s, a) => a * Math.exp(-((x - m) ** 2) / (2 * s * s));
+  return g(p, .18, .025, .12) - g(p, .3, .008, .14) + g(p, .33, .01, 1) - g(p, .36, .01, .25) + g(p, .6, .05, .28);
+}
+function state(b){
+  if (b < 50 || b > 120) return ['#e0453a', b < 50 ? 'Too slow: rest and contact a doctor' : 'Too fast: rest and contact a doctor'];
+  if (b < 60 || b > 100) return ['#f2b134', 'Pay attention'];
+  return ['#2fb58c', 'Normal'];
+}
+function draw(t){
+  const bpm = +r.value, sec = (t - t0) / 1000, span = 4, col = state(bpm)[0];
+  c.clearRect(0, 0, W, H);
+  c.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--line') || '#ddd'; c.lineWidth = 1;
+  for (let x = 0; x < W; x += 24){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  c.strokeStyle = col; c.lineWidth = 2; c.beginPath();
+  for (let x = 0; x <= W; x += 2){ const ts = sec - span + x / W * span, p = ((ts * bpm / 60) % 1 + 1) % 1, y = H * .72 - beat(p) * H * .6; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke();
+  if (!still) requestAnimationFrame(draw);
+}
+function upd(){ const b = +r.value, [col, txt] = state(b); o.textContent = b + ' bpm'; led.style.background = col; led.style.boxShadow = `0 0 28px ${col}`; lt.textContent = txt; if (still) draw(performance.now()); }
+r.addEventListener('input', upd);
+new ResizeObserver(() => { size(); if (still) draw(performance.now()); }).observe(cv);
+size(); upd(); if (!still) requestAnimationFrame(draw);
+/* toc highlight */
+const links = [...document.querySelectorAll('.toc a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+secs.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>

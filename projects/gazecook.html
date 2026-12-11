@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GazeCook — Yuhang Sun</title>
+<meta name="claude:search" content="A design case study for GazeCook, a webcam cooking game that turns blinking, eye movement, and eye closure into eye-yoga exercise. It covers screen-strain research, interviews, precedent games, an interaction vocabulary you can click through, MATLAB pupil tracking with the problems found and fixed, the Unreal Engine build, and the four levels. Dark title band, then a reading column with pink accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../case.css">
+<style>:root{--hue:#d63b82;--bd:#fde4ef}.chead{--hue:#ff6fae}
+.vocab{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;margin-top:20px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:18px}
+.vocab img{width:100%;border-radius:6px;aspect-ratio:4/3;object-fit:cover;background:var(--bd)}
+.vocab h3{font-size:22px;margin-bottom:8px}
+.vocab dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;margin:12px 0 0;font-size:15px}
+.vocab dt{color:var(--mute)}.vocab dd{margin:0}
+@media(max-width:720px){.vocab{grid-template-columns:minmax(0,1fr)}}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.lv{border-radius:10px;padding:14px;background:var(--bg2)}
+.lv b{display:block;font:600 15px "Schibsted Grotesk",sans-serif;margin-bottom:6px}
+.lv .bar{height:6px;border-radius:3px;background:var(--hue);margin-top:10px}
+@media(max-width:720px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="chead">
+  <nav class="cn" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#work">Work</a><a href="../index.html#research">Research</a><a href="../index.html#about">About</a></span></nav>
+  <div class="wrap">
+    <p class="kick">Eye-tracking game · Interaction design · 2024</p>
+    <h1>GazeCook</h1>
+    <p class="q">Can eye exercise feel like play instead of one more chore for students who live on screens?</p>
+    <div class="hero-img"><img src="../assets/pf/gc-ui.jpg" alt="GazeCook kitchen scene with vegetables, a pot, a gaze indicator on the knife, and eye-control tips" style="object-position:50% 45%"></div>
+  </div>
+</header>
+<div class="meta"><dl>
+  <div><dt>Year</dt><dd>2024</dd></div>
+  <div><dt>Context</dt><dd>Course project</dd></div>
+  <div><dt>Team</dt><dd>Solo</dd></div>
+  <div><dt>Methods</dt><dd>Interviews, survey, precedent study, MATLAB, Unreal Engine</dd></div>
+  <div><dt>Status</dt><dd>Playable prototype with webcam tracking</dd></div>
+</dl></div>
+
+<div class="cbody"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#why">Why</a><a href="#research">Research</a><a href="#vocab">Vocabulary</a><a href="#track">Tracking</a><a href="#problems">Problems</a><a href="#game">Game</a><a href="#next">Next</a>
+  </nav>
+  <div>
+    <section class="cs" id="why">
+      <p class="lab">Why</p>
+      <h2>Students spend more time on screens and rarely get their eyes checked</h2>
+      <p>Online learning and remote work have made long screen sessions normal. Computer vision syndrome, or digital eye strain, brings dry eyes, light sensitivity, and strain that spreads into headaches and neck pain. Students are especially exposed, and compared with working adults they rarely have regular check-ups.</p>
+      <div class="stats">
+        <div class="stat"><b>36.7%</b><span>of primary school students in China have myopia</span></div>
+        <div class="stat"><b>71.4%</b><span>of middle school students</span></div>
+        <div class="stat"><b>81.2%</b><span>of high school students</span></div>
+      </div>
+      <p class="src">2022 national monitoring data from China's disease control authority, as cited in my research.</p>
+      <p style="margin-top:18px"><b>Eye yoga</b> — blinking, eye movement, closing the eyes, and changing focus — can relieve strain, but it is dull to do on your own. The question became whether those same movements could drive a game.</p>
+      <figure class="fig"><img src="../assets/pf/gc-cvs.jpg" alt="Illustration of an eye with blue light, dry eye and light sensitivity labels" loading="lazy"><figcaption>How screens strain the eyes.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="research">
+      <p class="lab">Research</p>
+      <h2>People wanted relief that is light, quick, and fits around work</h2>
+      <p>I ran interviews and a survey on eye habits, screen time, gaming needs, and game content preferences, and studied three precedents.</p>
+      <table class="cmp">
+        <thead><tr><th>Precedent</th><th>What it does</th><th>What I took from it</th></tr></thead>
+        <tbody>
+          <tr><td>Before Your Eyes</td><td>A narrative game where a blink moves to the next scene</td><td>Blinking can be a meaningful action, not just input</td></tr>
+          <tr><td>Fitness apps</td><td>Goals, progress tracking, and rewards</td><td>Structure exercise as levels with visible progress</td></tr>
+          <tr><td>Tobii gaming</td><td>Head and eye movement steer the camera</td><td>Gaze can control what you look at, naturally</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:18px">What people asked for: relief from fatigue, convenience, something lightweight that does not interfere with work, ease of use, and habit tracking. They wanted it to be different from a long rest or a hospital visit.</p>
+      <figure class="fig"><img src="../assets/pf/gc-interview.jpg" alt="Interview session with two respondents" loading="lazy"><figcaption>Interviews on eye habits and game preferences.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="vocab">
+      <p class="lab">Vocabulary</p>
+      <h2>Every eye-yoga movement became a cooking action</h2>
+      <p>I chose cooking because it is familiar from daily life and its steps are simple, so each one can line up with an eye movement. Pick an action to see how it maps.</p>
+      <div class="seg" role="group" aria-label="Eye actions" id="vseg" style="margin-top:18px"></div>
+      <div class="vocab" aria-live="polite"><img id="vimg" src="" alt=""><div><h3 id="vt"></h3><dl><dt>In the game</dt><dd id="vg"></dd><dt>For the eyes</dt><dd id="ve"></dd></dl></div></div>
+    </section>
+
+    <section class="cs" id="track">
+      <p class="lab">Tracking</p>
+      <h2>A webcam pipeline that turns pupils into a cursor</h2>
+      <p>I built the tracking in MATLAB with a standard webcam, then connected it to the game.</p>
+      <ol class="steps" style="--n:4">
+        <li><b>Locate</b>Find the eyes from facial features</li>
+        <li><b>Bound</b>Identify the eye boundaries</li>
+        <li><b>Track</b>Follow both pupils and confirm their positions</li>
+        <li><b>Map</b>Convert eye coordinates into screen cursor positions</li>
+      </ol>
+      <figure class="fig"><img src="../assets/pf/gc-pupil.jpg" alt="Pupil tracking frames with detected pupils circled and a confirmation dialog" loading="lazy"><figcaption>Pupil detection, confirmation, and coordinate mapping.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="problems">
+      <p class="lab">Problems</p>
+      <h2>Two failures in testing shaped the final tracker</h2>
+      <div class="pairs">
+        <div class="pair"><div><small>Problem</small>When the room went from bright to dim, the tracking points drifted off the pupils.</div><div><small>Fix</small>Combine pupil tracking with additional eye features through feature fusion, so tracking holds when lighting changes.</div></div>
+        <div class="pair"><div><small>Problem</small>The cursor was confined to a fixed area and did not match the range of eye movement.</div><div><small>Fix</small>Define the screen dimensions in advance so the cursor can travel across the whole page.</div></div>
+      </div>
+      <figure class="fig"><img src="../assets/pf/gc-light.jpg" alt="Two eye crops: tracking boxes on the pupils in bright light, and drifted boxes in dim light" loading="lazy"><figcaption>Bright light (top) versus dim light (bottom): the boxes drift.</figcaption></figure>
+      <p class="src">Tracking accuracy and blink false-trigger rate: <span class="lab-tag">to be added</span></p>
+    </section>
+
+    <section class="cs" id="game">
+      <p class="lab">Game</p>
+      <h2>Four levels, each one an eye exercise</h2>
+      <p>The game runs in Unreal Engine, with blueprints for cutting, grabbing, and interface dragging. A gaze indicator shows where you are looking; tips on the side remind you which eye action does what.</p>
+      <div class="levels">
+        <div class="lv"><b>Level 1</b>15 blinks per minute for 2 minutes<div class="bar" style="width:70%"></div></div>
+        <div class="lv"><b>Level 2</b>Quick blinks for 20 seconds<div class="bar" style="width:20%"></div></div>
+        <div class="lv"><b>Level 3</b>Eye movement for 2 minutes<div class="bar" style="width:70%"></div></div>
+        <div class="lv"><b>Level 4</b>Eyes closed for 3 minutes<div class="bar" style="width:100%"></div></div>
+      </div>
+      <div class="two">
+        <figure class="fig"><img src="../assets/pf/gc-vocab.jpg" alt="Four game frames: cut, grab, stir, boil" loading="lazy"><figcaption>Cut, grab, stir, boil.</figcaption></figure>
+        <figure class="fig"><img src="../assets/pf/gc-blueprint.jpg" alt="Unreal Engine blueprint graphs for cutting, grabbing, and interface dragging" loading="lazy"><figcaption>Unreal Engine blueprints.</figcaption></figure>
+      </div>
+      <figure class="fig"><img src="../assets/pf/gc-story.jpg" alt="Hand-drawn storyboard of levels one to three" loading="lazy"><figcaption>Storyboard. A phone screen was tested first as the selection tool.</figcaption></figure>
+    </section>
+
+    <section class="cs" id="next">
+      <p class="lab">Next</p>
+      <h2>What I would do next</h2>
+      <ul>
+        <li>Measure tracking accuracy and how often a natural blink triggers an action by mistake.</li>
+        <li>Playtest with students during real study sessions and track whether they come back.</li>
+        <li>Use the webcam's view to adapt level difficulty to how tired the eyes look. <span class="lab-tag">draft — confirm</span></li>
+      </ul>
+    </section>
+  </div>
+</div></div>
+
+<div class="next"><a href="safebeat.html">← SafeBeat</a><a href="../index.html#work">All work →</a></div>
+
+<script>
+{
+const V = [
+  ['Blink', 'Cut and grab', 'The gaze indicator sits on the knife; each blink chops the vegetable, and blinking again moves pieces into the pot.', 'Fights dry eyes and spreads moisture across the eye.', '../assets/pf/gc-pot.jpg'],
+  ['Move your eyes', 'Stir', 'Follow the on-screen arrows with your eyes to stir the simmering pot.', 'Relieves muscle tension and helps circulation around the eyes.', '../assets/pf/gc-pot.jpg'],
+  ['Close your eyes', 'Boil', 'Closing your eyes starts the simmer; sound or vibration tells you when it is done, and opening them stops the timer.', 'Relaxes the eye muscles and reduces dryness.', '../assets/pf/gc-vocab.jpg'],
+  ['Cover your eyes', 'Pause', 'Covering your eyes with your hands pauses the game.', 'A natural rest gesture that also blocks screen light.', '../assets/pf/gc-cover.jpg']
+];
+const seg = document.getElementById('vseg'), img = document.getElementById('vimg'), t = document.getElementById('vt'), g = document.getElementById('vg'), e = document.getElementById('ve');
+V.forEach((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.setAttribute('aria-pressed', String(i === 0)); b.addEventListener('click', () => show(i)); seg.appendChild(b); });
+function show(i){ const v = V[i]; [...seg.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); t.textContent = v[0] + ' → ' + v[1]; g.textContent = v[2]; e.textContent = v[3]; img.src = v[4]; img.alt = v[0] + ' in GazeCook'; }
+show(0);
+const links = [...document.querySelectorAll('.toc a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + x.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+secs.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>

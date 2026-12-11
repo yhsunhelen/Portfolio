@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloomTimer — Yuhang Sun</title>
+<meta name="claude:search" content="A project page for BloomTimer, a physical Pomodoro timer whose flower opens as a focus session progresses. It covers the brief, the team and the enclosure role, the design process from ideation to four mechanism iterations, a scrubbable video of the real prototype, and next steps. Plain white single-column layout with one blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../simple.css">
+<style>
+.scrub{margin-top:22px;border:1px solid var(--line);border-radius:4px;padding:18px}
+.scrub video{width:100%;display:block;border-radius:2px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.scrub .ctl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-size:15px}
+.scrub input{flex:1 1 220px;accent-color:var(--acc)}
+.pill-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.marks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.strip figure{margin:0}.strip img{width:100%;aspect-ratio:311/182;object-fit:cover;border-radius:2px;background:var(--bg2)}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:720px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="top2" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#research">Research</a><a href="../index.html#work">Projects</a><a href="../index.html#about">About</a></span></nav>
+
+<main>
+<header class="col ph">
+  <p class="lab">Course project · TECHIN 511 · 2025</p>
+  <h1>BloomTimer</h1>
+  <p class="meta">Team of three · My role: enclosure design and fabrication</p>
+  <dl class="sum">
+    <div><dt>Brief</dt><dd>Make a focus timer that keeps students off their phones and feels rewarding to finish.</dd></div>
+    <div><dt>What we made</dt><dd>A Pomodoro timer whose flower opens petal by petal as a session runs, driven by one servo through a vertical linkage, with warm LEDs that brighten as it blooms.</dd></div>
+    <div><dt>Outcome</dt><dd>A working prototype after four mechanism iterations; the vertical linkage opened the petals more smoothly than a rotating disk.</dd></div>
+  </dl>
+</header>
+
+<div class="wide hero"><img src="../assets/bloom-timer.jpg" alt="BloomTimer on a desk beside a person writing: a hexagonal base with a timer display and a softly glowing flower"></div>
+
+<div class="col">
+  <section class="s">
+    <h2>A phone timer invites the distraction it is meant to prevent.</h2>
+    <p>Students who need long stretches of focused study often use their phone as a timer, then end up on it. We wanted a physical, ambient object on the desk that shows time passing and gives a small reward for staying with the task.</p>
+    <p>From nine ideas about motivation and reward, we chose a flower that blooms: focus framed as growth over time, not just a countdown.</p>
+  </section>
+
+  <section class="s">
+    <h2>Drag through a session on the real prototype.</h2>
+    <p>One press starts a focus session; as time runs down, the petals open and the light warms.</p>
+    <div class="scrub">
+      <video id="v" src="../assets/bloom-loop.mp4" poster="../assets/bloom-poster.jpg" muted playsinline preload="auto" aria-label="BloomTimer prototype: a hand starts a session and the flower opens"></video>
+      <p class="ctl-row"><label for="sr">Session</label><input type="range" id="sr" min="0" max="1000" value="0"><button type="button" class="pill-btn" id="play">Play</button></p>
+      <div class="marks"><span>Start</span><span>Opening</span><span>Fully open</span></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Four mechanism iterations to a calm, reliable bloom.</h2>
+    <p>Hand sketches compared petal shapes, opening paths, and linkages. Paper and cardboard models showed where friction and jamming would occur. We then 3D-printed mechanism tests comparing a vertical linkage with a rotating disk.</p>
+    <div class="strip">
+      <figure><img src="../assets/bt/ideation.webp" alt="Ideation sketches" loading="lazy"><figcaption>Ideation</figcaption></figure>
+      <figure><img src="../assets/bt/sketch.webp" alt="Sketches of petal shapes and linkages" loading="lazy"><figcaption>Sketches</figcaption></figure>
+      <figure><img src="../assets/bt/prototype.webp" alt="Paper and cardboard motion prototypes" loading="lazy"><figcaption>Low-fi prototypes</figcaption></figure>
+      <figure><img src="../assets/bt/iteration.webp" alt="3D-printed petal mechanisms and the servo circuit" loading="lazy"><figcaption>Printed iterations</figcaption></figure>
+      <figure><img src="../assets/bt/step3.webp" alt="Flower fully open and glowing" loading="lazy"><figcaption>Final bloom</figcaption></figure>
+    </div>
+    <div class="rows">
+      <div><b>Linkage</b><span>Vertical linkage chosen over a rotating disk: it lifted each petal more smoothly.</span></div>
+      <div><b>Hardest parts</b><span>Getting the linkage dimensions right, and modelling petals that open without catching on each other.</span></div>
+      <div><b>Electronics</b><span>A microcontroller, one servo, a timer display, and warm white LEDs, with wiring routed through the centre of the flower.</span></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>My part: the enclosure that hides the machine.</h2>
+    <p>I designed and fabricated the housing, which keeps the linkage and wiring out of sight so the user sees only the flower and its light, more like a living object than a device.</p>
+    <p class="note">More detail on the enclosure iterations and any user feedback <span class="tag">to be added</span></p>
+  </section>
+
+  <nav class="endnav" aria-label="More projects"><a href="../index.html#work">← All projects</a><a href="first.html">FIRST →</a></nav>
+</div>
+</main>
+
+<script>
+{
+const v = document.getElementById('v'), r = document.getElementById('sr'), p = document.getElementById('play');
+let playing = false;
+const sync = () => { if (v.duration) r.value = Math.round(v.currentTime / v.duration * 1000); };
+r.addEventListener('input', () => { if (v.duration) { v.pause(); playing = false; p.textContent = 'Play'; v.currentTime = r.value / 1000 * v.duration; } });
+v.addEventListener('timeupdate', sync);
+v.addEventListener('ended', () => { playing = false; p.textContent = 'Play'; });
+p.addEventListener('click', () => { if (playing) { v.pause(); playing = false; p.textContent = 'Play'; } else { if (v.ended) v.currentTime = 0; v.play().then(() => { playing = true; p.textContent = 'Pause'; }).catch(() => {}); } });
+}
+</script>
+</body>
+</html>

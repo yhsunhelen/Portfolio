@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeBeat — Yuhang Sun</title>
+<meta name="claude:search" content="A concise case study for SafeBeat, a wearable ECG patch for older adults living alone. It opens with a three-line summary of the question, what was built and what was found, then short sections on the gap in existing monitors, users, form decisions, the Arduino and LSTM prototype with an interactive heart-rate light, wear tests and next steps. Plain white single-column layout with one blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../simple.css">
+<style>
+.vz-box{margin-top:22px;border:1px solid var(--line);border-radius:4px;padding:18px}
+.vz{width:100%;height:auto;display:block;overflow:visible}
+.vz .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+.vz .band{fill:var(--bg2);stroke:var(--ink);stroke-width:1.5}
+.vz .body,.vz .part{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.vz .part.pcb{fill:var(--bg2)}
+.vz .fillink,.vz .dots circle{fill:var(--ink)}
+.vz .acc-s{fill:none;stroke:var(--acc);stroke-width:1.5}
+.vz .heart{fill:none;stroke:var(--acc);stroke-width:2}
+.vz .q{font:600 30px "Schibsted Grotesk",sans-serif;fill:var(--mute)}
+.vz .note{font:500 14px Inter,sans-serif;fill:var(--mute)}
+.vz .motion{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 5}
+.vz .fv{opacity:0;transition:opacity .35s}.vz .fv.on{opacity:1}
+.vz .lbl{font:500 15px Inter,sans-serif;fill:var(--ink)}
+.vz .sub{font:400 14px Inter,sans-serif;fill:var(--mute)}
+.vz .node,.vz .layer{cursor:pointer;outline:none}
+.vz .dot{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
+.vz .node.on .dot,.vz .node:focus-visible .dot{fill:var(--acc);stroke:var(--acc)}
+.vz .node.on .sub{fill:var(--acc)}
+.vz .pill{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
+.vz .node.on .pill{fill:var(--acc);stroke:var(--acc)}.vz .node.on .pill~.lbl{fill:#fff}.vz .node.on .dot~.lbl{fill:var(--acc)}
+.vz .pulse{fill:var(--acc)}
+.vz .layer.on .part,.vz .layer:focus-visible .part{stroke:var(--acc);stroke-width:2.5}
+.vz .lead{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.vz .layer.on .lbl{fill:var(--acc)}
+.vz .call{transition:opacity .25s}.collapsed .call{opacity:0}
+.vz-cap{margin-top:14px;font-size:15px;min-height:3em}
+.vz-cap b{display:block;font-weight:600;margin-bottom:2px}
+.vz-cap span{color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;font-size:15px}
+.ctl-row input{width:min(100%,260px);accent-color:var(--acc)}
+.hero-band{background:var(--bg2);border-radius:2px;aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-band img{width:auto!important;height:118%!important;aspect-ratio:auto!important;object-fit:contain!important;transform:rotate(-8deg)}
+.quote{margin:24px 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--acc);font:500 20px/1.45 "Schibsted Grotesk",sans-serif}
+.quote cite{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
+.wipe{position:relative;aspect-ratio:16/10;background:var(--bg2);border-radius:2px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;pointer-events:none}
+.wipe-top{position:absolute;inset:0;background:var(--bg)}
+.wipe-bar{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);transform:translateX(-1px)}
+.wipe-bar span{position:absolute;top:50%;left:50%;width:30px;height:30px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%)}
+.wtag{position:absolute;top:10px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.wtag.l{left:10px}.wtag.r{right:10px}
+.wr{width:100%;margin-top:10px;accent-color:var(--acc)}
+.xp{position:relative;width:100%}
+.xp img{position:absolute;height:auto;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .2s;outline:none}
+.xp img.on,.xp img:focus-visible{filter:drop-shadow(0 0 0 var(--acc)) drop-shadow(0 0 6px var(--acc))}
+.led-stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:center}
+.led-imgs{position:relative;aspect-ratio:885/739}
+.led-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.led-imgs img.on{opacity:1}
+#ecg{width:100%;height:150px;display:block}
+.ledtxt{font-weight:600}
+@media(max-width:600px){.led-stage{grid-template-columns:minmax(0,1fr)}}
+.row2,.row3{display:grid;gap:14px;margin-top:20px}
+.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row2 figure,.row3 figure{margin:0}
+.row2 img,.row3 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--bg2)}
+.row2 img.sketch,.sketches img{object-fit:contain;padding:6%;background:var(--bg2)}
+@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}}
+.apps{display:flex;justify-content:center;gap:16px;margin-top:20px;padding:24px;background:var(--bg2);border-radius:2px}
+.apps img{width:min(30%,180px);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<nav class="top2" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#research">Research</a><a href="../index.html#work">Projects</a><a href="../index.html#about">About</a></span></nav>
+
+<main>
+<header class="col ph">
+  <p class="lab">Independent design project · Wearable health · 2024</p>
+  <h1>SafeBeat</h1>
+  <p class="meta">Research, industrial design, and prototyping, solo</p>
+  <dl class="sum">
+    <div><dt>Brief</dt><dd>Design a heart monitor that older adults living alone can wear every day and check without a trip to the clinic.</dd></div>
+    <div><dt>What I made</dt><dd>A rounded ECG patch with replaceable electrodes, an Arduino prototype, and an LSTM classifier trained on PhysioNet data that drives three status lights.</dd></div>
+    <div><dt>Outcome</dt><dd>A working prototype and a design for the patch and companion app. Wear tests showed false alarms and a slipping patch, which led to an arm band and more training data.</dd></div>
+  </dl>
+</header>
+
+<div class="wide hero"><div class="hero-band"><img src="../assets/sb/hero.webp" alt="SafeBeat rendering: a rounded white patch with a green outline, power button, four status dots, and a raised heart"></div></div>
+
+<div class="col">
+  <section class="s" id="gap">
+    <h2>Accurate heart monitors are hard to use; easy ones are not accurate.</h2>
+    <p>The project began with my grandparents, who live with heart conditions while their children are often far away. Heart disease becomes far more common with age, affecting most adults over 60.</p>
+    <div class="rows">
+      <div><b>Clinical ECG</b><span>Accurate and real-time, but complicated and tied to a clinic.</span></div>
+      <div><b>Smartwatch PPG</b><span>Portable and easy, but limited accuracy and not diagnostic.</span></div>
+      <div><b>Holter monitor</b><span>Continuous, but needs a professional to read the results.</span></div>
+    </div>
+    <p style="margin-top:20px">The opportunity: an ECG-grade signal in a form as simple as a watch, with analysis that explains the result.</p>
+  </section>
+
+  <section class="s" id="users">
+    <h2>The worry runs through the whole day, not one moment.</h2>
+    <p>Mapping a day for a 68-year-old retiree showed anxiety at night, helplessness at the hospital, and fatigue from long check-ups. Tap a moment to see what happens.</p>
+    <blockquote class="quote">“I live alone at home, as my children have moved to other cities, and I have some underlying health conditions.”<cite>Interview participant, older adult</cite></blockquote>
+
+    <div class="vz-box">
+      <svg class="vz" viewBox="0 0 720 150" role="img" aria-labelledby="jt">
+        <title id="jt">A day in five moments, from early morning to evening</title>
+        <line x1="60" y1="70" x2="660" y2="70" class="ln"/>
+        <g id="jnodes"></g>
+      </svg>
+      <div class="vz-cap" id="jcap" aria-live="polite"></div>
+    </div>
+
+    <p style="margin-top:24px">That gave four requirements:</p>
+    <ol>
+      <li>Monitoring starts automatically when worn.</li>
+      <li>Small enough to wear all day.</li>
+      <li>Soft materials that do not press on fragile skin.</li>
+      <li>Alerts that explain, instead of raw data.</li>
+    </ol>
+  </section>
+
+  <section class="s" id="form">
+    <h2>Three shapes to find one that stays on and shows which way is up.</h2>
+    <p>Pick a version and drag across the image to compare.</p>
+    <div class="vz-box">
+      <div class="seg" role="group" aria-label="Form versions" id="fseg"></div>
+      <div class="wipe" id="wipe" aria-label="Drag to compare the two images">
+        <img id="wA" alt=""><div class="wipe-top" id="wTop"><img id="wB" alt=""></div>
+        <div class="wipe-bar" id="wBar"><span></span></div>
+        <span class="wtag l" id="tA"></span><span class="wtag r" id="tB"></span>
+      </div>
+      <input type="range" id="wR" min="0" max="100" value="50" aria-label="Compare position" class="wr">
+      <div class="vz-cap" id="fcap" aria-live="polite"></div>
+    </div>
+
+    <p style="margin-top:28px">The final form, from my exploded render: drag to assemble it.</p>
+    <div class="vz-box">
+      <div class="xp" id="xp"></div>
+      <p class="ctl-row"><label for="ex">Assemble</label><input type="range" id="ex" min="0" max="1" step="0.01" value="1"><span class="small">Explode</span></p>
+      <div class="vz-cap" id="ecap" aria-live="polite"><b>Final form</b><span>Hover or tap a part. Drag to assemble it.</span></div>
+    </div>
+
+  </section>
+
+  <section class="s" id="build">
+    <h2>A working loop from skin to status light.</h2>
+    <p>The patch reads the ECG signal and sends it over Bluetooth. An LSTM trained on the PhysioNet Challenge dataset classifies the rhythm, and the device shows green for normal, yellow for attention, and red for warning.</p>
+    <div class="vz-box">
+      <svg class="vz" viewBox="0 0 720 120" role="img" aria-labelledby="pt">
+        <title id="pt">Signal path: patch, Bluetooth, LSTM model, status light</title>
+        <path id="pline" d="M110 60 H610" class="ln"/>
+        <circle r="5" class="pulse" id="pdot" cx="110" cy="60"/>
+        <g id="pnodes"></g>
+      </svg>
+      <div class="vz-cap" id="pcap" aria-live="polite"></div>
+    </div>
+
+    <p style="margin-top:24px">Drag the heart rate to see what the wearer would see.</p>
+    <div class="vz-box">
+      <div class="led-stage">
+        <div class="led-imgs" id="ledImgs">
+          <img src="../assets/sb/led-green.webp" data-s="ok" alt="SafeBeat with a green heart" class="on">
+          <img src="../assets/sb/led-orange.webp" data-s="att" alt="SafeBeat with an orange heart">
+          <img src="../assets/sb/led-red.webp" data-s="warn" alt="SafeBeat with a red heart">
+        </div>
+        <canvas id="ecg" aria-label="Animated ECG trace at the selected heart rate"></canvas>
+      </div>
+      <p class="ctl-row"><label for="bpm">Heart rate</label><input type="range" id="bpm" min="40" max="150" step="1" value="72"><output id="bpmOut">72 bpm</output><b id="ledTxt" class="ledtxt"></b></p>
+      <p class="note">The renders are the device's real light states. Thresholds here are a simplified illustration (below 60 slow, above 100 fast); the prototype followed the model's output.</p>
+    </div>
+
+    <figure><img src="../assets/sb/test-photo.webp" alt="Yuhang at a desk testing the patch on her upper arm while the signal shows on a laptop" loading="lazy"><figcaption>Testing the Arduino prototype on myself.</figcaption></figure>
+    <div class="row3">
+      <figure><img src="../assets/sb/ard-green.webp" alt="Arduino breadboard with a green LED lit" loading="lazy"><figcaption>Green: normal</figcaption></figure>
+      <figure><img src="../assets/sb/ard-yellow.webp" alt="Arduino breadboard with a yellow LED lit" loading="lazy"><figcaption>Yellow: attention</figcaption></figure>
+      <figure><img src="../assets/sb/ard-red.webp" alt="Arduino breadboard with a red LED lit" loading="lazy"><figcaption>Red: warning</figcaption></figure>
+    </div>
+
+  </section>
+
+  <section class="s" id="test">
+    <h2>Wearing it exposed two problems.</h2>
+    <div class="rows">
+      <div><b>False alarms</b><span>Some normal heart rates were judged abnormal. Next: train with more data.</span></div>
+      <div><b>Slipping patch</b><span>The patch loosened over time. Next: an arm band that holds it and keeps the light in view.</span></div>
+    </div>
+    
+    <div class="row2">
+      <figure><img src="../assets/sb/patch-arm.webp" alt="Test patch and board taped to the upper arm" loading="lazy"><figcaption>The test patch on the arm.</figcaption></figure>
+      <figure><img src="../assets/sb/armband-1.webp" alt="Sketch of a wrist band holding the device" loading="lazy" class="sketch"><figcaption>Arm band sketch.</figcaption></figure>
+    </div>
+
+    <p class="note">Number of testers and false-alarm rate <span class="tag">to be added</span></p>
+  </section>
+
+  <section class="s" id="outcome">
+    <h2>A patch for the wearer, an app for the family.</h2>
+    <p>Morning, afternoon, and evening in the storyboard, and the companion app that lets children follow along.</p>
+    <div class="row3 sketches">
+      <figure><img src="../assets/sb/story-1.webp" alt="Sketch: in the morning an older person checks the overnight readings" loading="lazy"><figcaption>Morning: check the night</figcaption></figure>
+      <figure><img src="../assets/sb/story-2.webp" alt="Sketch: in the afternoon the wearer goes out with the patch" loading="lazy"><figcaption>Afternoon: wear it out</figcaption></figure>
+      <figure><img src="../assets/sb/story-3.webp" alt="Sketch: in the evening data reaches a child's phone" loading="lazy"><figcaption>Evening: share with family</figcaption></figure>
+    </div>
+    <div class="apps">
+      <img src="../assets/sb/app-1.webp" alt="App screen: device status and wearer profile" loading="lazy">
+      <img src="../assets/sb/app-2.webp" alt="App screen: real-time heartbeat and weekly condition" loading="lazy">
+      <img src="../assets/sb/app-3.webp" alt="App screen: personalised heart data" loading="lazy">
+    </div>
+
+  </section>
+
+  <section class="s" id="next">
+    <h2>What comes next</h2>
+    <ul>
+      <li>Vibration alerts, so warnings do not depend on seeing the light.</li>
+      <li>A model that adapts to each wearer's own baseline.</li>
+      <li>On-device, real-time analysis; reported accuracy on held-out records; fit testing with older adults. <span class="tag">draft — confirm</span></li>
+    </ul>
+  </section>
+
+  <nav class="endnav" aria-label="More projects"><a href="../index.html#work">← All projects</a><a href="gazecook.html">GazeCook →</a></nav>
+</div>
+</main>
+
+<script>
+
+/* ---------- shared ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const setCap = (el, title, body) => { el.innerHTML = ''; const b = document.createElement('b'); b.textContent = title; const s = document.createElement('span'); s.textContent = body; el.append(b, s); };
+
+/* ---------- journey ---------- */
+{
+  const J = [
+    ['Early morning', 'Anxiety', 'Wakes after a bad night with no idea how the heart did overnight.', 'Needs reminders about the night'],
+    ['Morning', 'Helplessness', 'Goes to the hospital for a check-up.', 'Feels no control over their own health'],
+    ['Noon', 'Tired, impatient', 'The doctor re-measures the heart data.', 'The examination process is complicated'],
+    ['Afternoon', 'Fatigue', 'The check-up runs so long there is no time to cook.', 'Check-ups take a lot of time'],
+    ['Evening', 'Worry', 'Feels tired while cleaning the house.', 'Daily worry about physical health']
+  ];
+  const g = document.getElementById('jnodes'), cap = document.getElementById('jcap'), nodes = [];
+  J.forEach((j, i) => {
+    const x = 60 + i * 150, grp = mk('g', {class: 'node', tabindex: 0, role: 'button', 'aria-label': j[0]}, g);
+    mk('circle', {cx: x, cy: 70, r: 11, class: 'dot'}, grp);
+    const t1 = mk('text', {x, y: 40, 'text-anchor': 'middle', class: 'lbl'}, grp); t1.textContent = j[0];
+    const t2 = mk('text', {x, y: 108, 'text-anchor': 'middle', class: 'sub'}, grp); t2.textContent = j[1];
+    const on = () => { nodes.forEach((n, k) => n.classList.toggle('on', k === i)); setCap(cap, j[0] + ' · ' + j[1], j[2] + ' Pain point: ' + j[3].toLowerCase() + '.'); };
+    grp.addEventListener('click', on); grp.addEventListener('mouseenter', on); grp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(); } });
+    nodes.push(grp);
+  });
+  nodes[0].dispatchEvent(new Event('click'));
+}
+
+/* ---------- signal path ---------- */
+{
+  const P = [
+    ['Patch', 'The wearable patch reads the ECG signal through two electrode pads.'],
+    ['Bluetooth', 'The signal streams to the phone or computer in real time.'],
+    ['LSTM model', 'Trained on the PhysioNet Challenge dataset to separate normal from abnormal rhythms.'],
+    ['Status light', 'Green for normal, yellow for attention, red for warning.']
+  ];
+  const g = document.getElementById('pnodes'), cap = document.getElementById('pcap'), dot = document.getElementById('pdot'), nodes = [];
+  P.forEach((p, i) => {
+    const x = 110 + i * 166.7, grp = mk('g', {class: 'node', tabindex: 0, role: 'button', 'aria-label': p[0]}, g);
+    mk('rect', {x: x - 62, y: 38, width: 124, height: 44, rx: 22, class: 'pill'}, grp);
+    const t = mk('text', {x, y: 65, 'text-anchor': 'middle', class: 'lbl'}, grp); t.textContent = p[0];
+    const on = () => { nodes.forEach((n, k) => n.classList.toggle('on', k === i)); setCap(cap, p[0], p[1]); };
+    grp.addEventListener('click', on); grp.addEventListener('mouseenter', on); grp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(); } });
+    nodes.push(grp);
+  });
+  nodes[0].dispatchEvent(new Event('click'));
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const run = t => { const k = (t / 2600) % 1; dot.setAttribute('cx', (110 + k * 500).toFixed(1)); requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  } else dot.style.display = 'none';
+}
+
+/* ---------- form versions: sketch vs render wipe ---------- */
+{
+  const A = '../assets/sb/';
+  const F = [
+    ['Rectangle on a strap', 'Concept', 'Problem', 'sk-strap', 'sk-confused', 'Once it was on the body, users could not tell which way was up: left, right, up, or down.'],
+    ['Irregular triangle', 'Sketch', 'Problem', 'sk-triangle', 'tri-lift', 'The point showed direction, but the triangle lifted off the skin and did not sit in the right place.'],
+    ['Rounded bar', 'Sketch', 'Render', 'sk-bar', 'bar-render', 'Smooth edges feel gentler and safer to older users. A raised heart faces the heart, so front and back read by touch.']
+  ];
+  const seg = document.getElementById('fseg'), cap = document.getElementById('fcap'), wA = document.getElementById('wA'), wB = document.getElementById('wB'), top = document.getElementById('wTop'), bar = document.getElementById('wBar'), wR = document.getElementById('wR'), wipe = document.getElementById('wipe'), tA = document.getElementById('tA'), tB = document.getElementById('tB');
+  const setW = v => { top.style.clipPath = `inset(0 0 0 ${v}%)`; bar.style.left = v + '%'; wR.value = v; };
+  const show = i => { const f = F[i]; wA.src = A + f[3] + '.webp'; wA.alt = f[0] + ': ' + f[1]; wB.src = A + f[4] + '.webp'; wB.alt = f[0] + ': ' + f[2]; tA.textContent = f[1]; tB.textContent = f[2];
+    [...seg.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); setCap(cap, 'Version ' + (i + 1) + ' · ' + f[0], f[5]); setW(50); };
+  F.forEach((f, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '. ' + f[0]; b.addEventListener('click', () => show(i)); seg.appendChild(b); });
+  const drag = e => { const r = wipe.getBoundingClientRect(); setW(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))); };
+  let down = false;
+  wipe.addEventListener('pointerdown', e => { down = true; wipe.setPointerCapture(e.pointerId); drag(e); });
+  wipe.addEventListener('pointermove', e => { if (down) drag(e); });
+  wipe.addEventListener('pointerup', () => down = false);
+  wR.addEventListener('input', () => setW(+wR.value));
+  show(2);
+}
+
+/* ---------- exploded view from the real render ---------- */
+{
+  const M = {"w": 1099, "h": 843, "parts": [{"key": "button", "label": "Power button", "x": 173, "y": 0, "w": 147, "h": 52}, {"key": "cover", "label": "Top cover", "x": 65, "y": 1, "w": 934, "h": 217}, {"key": "housing", "label": "Housing", "x": 0, "y": 107, "w": 1099, "h": 502}, {"key": "padR", "label": "Electrode pad", "x": 679, "y": 500, "w": 340, "h": 149}, {"key": "padL", "label": "Electrode pad", "x": 137, "y": 655, "w": 377, "h": 188}]};
+  const OFF = {button: [8, 236], cover: [-6, 108], housing: [0, 0], padR: [-110, -235], padL: [125, -335]};
+  const NOTE = {button: 'Power button, sitting in the cover’s ring.', cover: 'Top cover with four status dots and a raised heart that faces the wearer’s heart.', housing: 'Housing with a green seal; it holds the ECG board and sits flat on the chest.', padR: 'Replaceable electrode pad: collects the heart’s electrical signal and keeps the device hygienic.', padL: 'Replaceable electrode pad: collects the heart’s electrical signal and keeps the device hygienic.'};
+  const xp = document.getElementById('xp'), r = document.getElementById('ex'), cap = document.getElementById('ecap');
+  xp.style.aspectRatio = `${M.w} / ${M.h + 40}`;
+  const order = ['padL', 'padR', 'housing', 'cover', 'button'];
+  const els = order.map(k => {
+    const p = M.parts.find(x => x.key === k), im = document.createElement('img');
+    im.src = `../assets/sb/ex-${k}.webp`; im.alt = p.label; im.dataset.k = k; im.tabIndex = 0;
+    Object.assign(im.style, {left: p.x / M.w * 100 + '%', top: (p.y + 20) / (M.h + 40) * 100 + '%', width: p.w / M.w * 100 + '%'});
+    const on = () => { els.forEach(e => e.classList.toggle('on', e === im)); setCap(cap, p.label, NOTE[k]); };
+    im.addEventListener('mouseenter', on); im.addEventListener('click', on); im.addEventListener('focus', on);
+    xp.appendChild(im); return im;
+  });
+  xp.addEventListener('mouseleave', () => els.forEach(e => e.classList.remove('on')));
+  const lay = () => { const t = 1 - +r.value, k = xp.clientWidth / M.w; els.forEach(im => { const [dx, dy] = OFF[im.dataset.k]; im.style.transform = `translate(${(dx * t * k).toFixed(1)}px, ${(dy * t * k).toFixed(1)}px)`; }); };
+  r.addEventListener('input', lay); new ResizeObserver(lay).observe(xp); lay();
+}
+
+/* ---------- heart rate and the real light states ---------- */
+{
+  const cv = document.getElementById('ecg'), c = cv.getContext('2d'), r = document.getElementById('bpm'), o = document.getElementById('bpmOut'), lt = document.getElementById('ledTxt'), imgs = [...document.querySelectorAll('#ledImgs img')];
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W = 0, H = 0; const t0 = performance.now();
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
+  const g = (x, m, s, a) => a * Math.exp(-((x - m) ** 2) / (2 * s * s));
+  const beat = p => g(p, .18, .025, .12) - g(p, .3, .008, .14) + g(p, .33, .01, 1) - g(p, .36, .01, .25) + g(p, .6, .05, .28);
+  const state = b => (b < 50 || b > 120) ? ['warn', '#d9412f', b < 50 ? 'Too slow: rest and see a doctor' : 'Too fast: rest and see a doctor'] : (b < 60 || b > 100) ? ['att', '#e08a1e', 'Pay attention'] : ['ok', '#1f9d6b', 'Normal'];
+  const draw = t => { const bpm = +r.value, sec = (t - t0) / 1000, span = 4; c.clearRect(0, 0, W, H); c.strokeStyle = state(bpm)[1]; c.lineWidth = 2; c.beginPath();
+    for (let x = 0; x <= W; x += 2){ const ts = sec - span + x / W * span, p = ((ts * bpm / 60) % 1 + 1) % 1, y = H * .7 - beat(p) * H * .55; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); if (!still) requestAnimationFrame(draw); };
+  const upd = () => { const b = +r.value, [s, col, txt] = state(b); o.textContent = b + ' bpm'; imgs.forEach(i => i.classList.toggle('on', i.dataset.s === s)); lt.textContent = txt; lt.style.color = col; if (still) draw(performance.now()); };
+  r.addEventListener('input', upd); new ResizeObserver(() => { size(); if (still) draw(performance.now()); }).observe(cv);
+  size(); upd(); if (!still) requestAnimationFrame(draw);
+}
+
+</script>
+</body>
+</html>

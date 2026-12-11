@@ -1,0 +1,34 @@
+/* Simplified case pages: one column, one accent, few component types. */
+.top2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);font-size:15px}
+.top2 a{text-decoration:none}
+.top2 .mk{font-family:"Schibsted Grotesk",sans-serif;font-weight:600}
+.top2 span{display:flex;flex-wrap:wrap;gap:4px 22px}
+.top2 span a{color:var(--mute)}
+.col{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.wide{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.ph{padding-top:clamp(48px,7vw,96px)}
+.ph .lab{font-size:14px;color:var(--acc);margin-bottom:14px}
+.ph h1{font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.03em}
+.ph .meta{font-size:15px;color:var(--mute);margin-top:16px}
+.sum{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--ink)}
+.sum div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sum dt{font-size:14px;color:var(--mute);padding-top:3px}
+.sum dd{margin:0;font-size:18px;line-height:1.5}
+@media(max-width:600px){.sum div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.hero{margin:clamp(40px,6vw,72px) auto 0}
+.hero img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:2px}
+.s{padding:clamp(48px,7vw,88px) 0 0}
+.s h2{font-size:clamp(24px,2.8vw,32px);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.s p+p{margin-top:14px}
+.s ul,.s ol{padding-left:20px;margin:14px 0 0}.s li+li{margin-top:8px}
+.s figure{margin:28px 0 0}
+.s figure img{width:100%;border-radius:2px;background:var(--bg2)}
+.s figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.rows{margin-top:20px;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:600}
+@media(max-width:600px){.rows div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pend-bg);color:var(--pend);margin-left:4px}
+.endnav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(64px,8vw,112px);padding:24px 0;border-top:1px solid var(--line)}
+.endnav a{color:var(--acc);text-decoration:none;font-weight:500}

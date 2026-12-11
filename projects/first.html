@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRST — Yuhang Sun</title>
+<meta name="claude:search" content="A project page for FIRST, a tactile learning board for visually impaired children that uses NFC-tagged modules and spoken guidance. It covers the brief, team and role, design principles, the touch to recognition to audio loop as a clickable step list, the electronics prototype, and next steps. Plain white single-column layout with one blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../simple.css">
+<style>
+.loop{margin-top:22px;border:1px solid var(--line);border-radius:4px;padding:18px}
+.loop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:s}
+.loop li{margin:0}
+.loop button{width:100%;min-height:72px;text-align:left;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;counter-increment:s}
+.loop button::before{content:counter(s);display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.loop button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.loop button[aria-pressed=true]::before{color:#dbe3ff}
+.loop .cap{margin-top:14px;min-height:3em;color:var(--mute)}
+@media(max-width:720px){.loop ol{grid-template-columns:minmax(0,1fr)}.loop button{min-height:48px}}
+</style>
+</head>
+<body>
+<nav class="top2" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#research">Research</a><a href="../index.html#work">Projects</a><a href="../index.html#about">About</a></span></nav>
+
+<main>
+<header class="col ph">
+  <p class="lab">Undergraduate thesis · Wuhan University · 2025</p>
+  <h1>FIRST</h1>
+  <p class="meta">Team of three · My role: NFC sensing, content mapping, audio and voice integration</p>
+  <dl class="sum">
+    <div><dt>Brief</dt><dd>Design a learning tool for visually impaired children that works through touch and sound, without a screen.</dd></div>
+    <div><dt>What we made</dt><dd>A tactile board with removable shape modules; each carries an NFC tag, and placing it triggers spoken confirmation and learning content.</dd></div>
+    <div><dt>Outcome</dt><dd>A working prototype with a repeatable touch → recognition → audio loop, informed by interviews, and a modular structure for adding new content.</dd></div>
+  </dl>
+</header>
+
+<div class="wide hero"><img src="../assets/fi/board.webp" alt="FIRST board in pastel colours with raised shape modules, Braille labels, and themed module sets around it" style="object-position:55% 50%"></div>
+
+<div class="col">
+  <section class="s">
+    <h2>Most learning interfaces assume sight.</h2>
+    <p>FIRST explores how touch and sound can form a direct learning loop for visually impaired children. We interviewed people around this need before designing. <span class="tag">interviewees and findings to be added</span></p>
+    <div class="rows">
+      <div><b>Tactile first</b><span>Shapes, textures, and Braille labels make the board legible through touch.</span></div>
+      <div><b>Immediate response</b><span>Audio confirms each recognized module and introduces its content.</span></div>
+      <div><b>Expandable</b><span>Mapping each tag's ID to content lets new modules and themed sets be added.</span></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>One placement, one short loop of recognition and speech.</h2>
+    <p>Tap through the loop the board runs every time a child places a module.</p>
+    <div class="loop">
+      <ol id="steps"></ol>
+      <p class="cap" id="scap" aria-live="polite"></p>
+    </div>
+    <figure><img src="../assets/fi/built.webp" alt="Annotated board: voice assistant button, volume dial, Braille power switch, microphone, module recognition area, confirmation button, tactile zone indicator; with the tactile shape and material sets" loading="lazy"><figcaption>Board layout and the tactile module sets.</figcaption></figure>
+  </section>
+
+  <section class="s">
+    <h2>From breadboard to board.</h2>
+    <p>I built the NFC sensing loop, the ID-to-content mapping, audio playback, and voice guidance. The board also has direct physical controls, so the core experience works without the companion app.</p>
+    <figure><img src="../assets/fi/proto.webp" alt="Hands testing the white prototype board and a tagged module wired to an Arduino and speaker" loading="lazy"><figcaption>Electronics and sensing prototype.</figcaption></figure>
+    <figure><img src="../assets/fi/diagram.webp" alt="System diagram connecting the tactile-auditory loop, companion app, and optional voice interaction" loading="lazy"><figcaption>System architecture.</figcaption></figure>
+    <p class="note">NFC recognition succeeded in every bench test; number of reads tested <span class="tag">to be added</span></p>
+  </section>
+
+  <section class="s">
+    <h2>Next: testing with caregivers and children</h2>
+    <p>The next step is caregiver-assisted testing focused on recognition errors, repeated reads, and how clear the spoken guidance is, to see which interactions stay reliable outside a controlled demo.</p>
+  </section>
+
+  <nav class="endnav" aria-label="More projects"><a href="bloomtimer.html">← BloomTimer</a><a href="safebeat.html">SafeBeat →</a></nav>
+</div>
+</main>
+
+<script>
+{
+const S = [
+  ['Select a module', 'The child picks a tactile module and feels its shape, texture, and Braille label.'],
+  ['Read the tag', 'Placing it on the recognition area lets the NFC reader pick up the module’s tag ID.'],
+  ['Match the content', 'The ID is looked up in a table that links each module to its learning content.'],
+  ['Speak', 'The board plays a confirmation and then the guidance for that module.'],
+  ['Go further', 'Voice questions and stories extend the lesson through the voice assistant.']
+];
+const ol = document.getElementById('steps'), cap = document.getElementById('scap');
+const show = i => { [...ol.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); cap.textContent = S[i][1]; };
+S.forEach((s, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; b.addEventListener('click', () => show(i)); li.appendChild(b); ol.appendChild(li); });
+show(0);
+}
+</script>
+</body>
+</html>

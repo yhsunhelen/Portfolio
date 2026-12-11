@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuhang Sun — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an HCI and robotics researcher. It opens on a full-screen interactive auxetic surface: a field of rotating squares that opens and reveals light where the visitor presses. Below, selected prototypes appear as large image tiles with filters, followed by ongoing lab research and an about section. Dark cinematic landing, then a clean white gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style>
+.land{position:relative;height:100svh;min-height:560px;background:#0d0e10;color:#f4f2ec;overflow:hidden}
+#skin{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+.land nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px max(4vw,18px);pointer-events:none}
+.land nav a{pointer-events:auto;color:#f4f2ec;text-decoration:none;font-size:15px}
+.land nav .nl{display:flex;flex-wrap:wrap;gap:4px 22px}
+.land nav .nl a{opacity:.8}.land nav .nl a:hover{opacity:1}
+.land .mark{font-family:"Schibsted Grotesk",sans-serif;font-weight:600;font-size:17px}
+.title{position:absolute;z-index:2;left:max(4vw,18px);right:max(4vw,18px);bottom:clamp(28px,7vh,72px);pointer-events:none}
+.title h1{font-size:clamp(48px,10vw,148px);line-height:.92;letter-spacing:-.035em;font-weight:700;color:#f4f2ec;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.title p{max-width:40ch;margin-top:18px;font-size:clamp(16px,1.6vw,20px);line-height:1.45;color:#e6e3da;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hint{position:absolute;z-index:2;right:max(4vw,18px);bottom:clamp(28px,7vh,72px);max-width:30ch;text-align:right;font-size:13px;line-height:1.45;color:#bdb9ae;pointer-events:none}
+.hint b{color:#ffd98a;font-weight:500}
+.down{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);color:#bdb9ae;font-size:13px;text-decoration:none;pointer-events:auto}
+@media(max-width:720px){.hint{left:max(4vw,18px);right:auto;text-align:left;bottom:auto;top:112px}.title p{max-width:32ch}}
+</style>
+<header class="land" id="top">
+  <canvas id="skin" aria-label="Interactive auxetic surface: a field of rotating squares that opens and lets light through wherever you press"></canvas>
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Yuhang Sun</a>
+    <span class="nl"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="../">Academic profile</a></span>
+  </nav>
+  <div class="title">
+    <h1>Yuhang<br>Sun</h1>
+    <p>I design, build, and test interfaces where bodies, materials, and machines meet.</p>
+  </div>
+  <p class="hint"><b>Press and drag the surface.</b> It is an auxetic structure — it widens when stretched — the kind of geometry I study for soft robotic skin.</p>
+  <a class="down" href="#work">Selected work ↓</a>
+</header>
+
+<style>
+.dark{background:#0f1012;color:#f1efe9;--ink:#f1efe9;--mute:#a9a69e;--line:#2a2c30;--acc:#9fb2ff}
+.intro{padding-top:clamp(56px,8vw,120px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:end}
+.intro h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.025em}
+.intro p{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch}
+@media(max-width:820px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3.5vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--line)}
+.feat.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.feat.flip .media-wrap{order:2}
+@media(max-width:820px){.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .media-wrap{order:0}}
+.media{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:var(--bd,#1b1c1f);cursor:ew-resize;touch-action:pan-y}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.media img.cover,.media video{object-fit:cover}
+.media .on{opacity:1}
+.stages{display:flex;gap:6px;margin-top:12px}
+.stages button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:44px;padding:10px 4px 6px;border:0;border-top:2px solid var(--line);background:none;color:var(--mute);font:500 13px "Inter",sans-serif;text-align:left;cursor:pointer}
+.stages button[aria-pressed=true]{border-top-color:var(--hue,#9fb2ff);color:var(--ink)}
+.scrub-hint{font-size:13px;color:var(--mute);margin-top:6px}
+.ftext .kicker{font-size:14px;color:var(--hue,#9fb2ff);margin-bottom:12px}
+.ftext h3{font-size:clamp(30px,3.6vw,46px);line-height:1.02;letter-spacing:-.02em}
+.ftext .q{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,1.7vw,23px);line-height:1.35;margin:16px 0 22px;color:#f1efe9}
+.facts{display:grid;gap:12px;margin:0;font-size:15px}
+.facts div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.ftext .go{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:999px;border:1px solid #f1efe9;color:#f1efe9;text-decoration:none;font-weight:500}
+.ftext .go:hover{background:#f1efe9;color:#0f1012}
+.ftext .soon{display:inline-block;margin-top:24px;font-size:14px;color:var(--mute)}
+.more{padding-bottom:clamp(56px,8vw,112px)}
+.more h3.sub{font-size:22px;margin:0 0 24px;padding-top:40px;border-top:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:980px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mcard{display:block;text-decoration:none;color:inherit}
+.mcard .ph{display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#1b1c1f}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mcard:hover img{transform:scale(1.04)}
+.mcard h4{font:600 18px "Schibsted Grotesk",sans-serif;margin:12px 0 4px}
+.mcard p{font-size:14px;color:var(--mute);margin:0}
+</style>
+<main>
+<section class="band dark intro" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 id="work-title">Selected work</h2>
+    <p>Each project starts from a person and a problem, then moves through research, sketches, prototypes, and tests. Move across an image to walk through how it was made.</p>
+  </div>
+</section>
+
+<section class="band dark" style="padding-top:0" aria-label="Featured projects">
+  <div class="wrap" id="feats"></div>
+</section>
+
+<section class="band dark more" aria-labelledby="more-title" style="padding-top:0">
+  <div class="wrap">
+    <h3 class="sub" id="more-title">More projects</h3>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.research{background:#f3f2ee}
+:root[data-theme=dark] .research{background:#17181b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .research{background:#17181b}}
+.rhead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;align-items:end;margin-bottom:36px}
+.rhead h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.025em}
+.rhead p{color:var(--mute);font-size:18px;max-width:54ch}
+@media(max-width:820px){.rhead{grid-template-columns:minmax(0,1fr)}}
+.rl{display:grid;border-top:1px solid var(--line)}
+.rr{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr) 120px;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rr h3{font-size:20px}
+.rr .s{font-size:14px;color:var(--mute)}
+.rr .d{text-align:right}
+@media(max-width:720px){.rr{grid-template-columns:minmax(0,1fr)}.rr .d{text-align:left}}
+.rr a{text-decoration:none}.rr a:hover{color:var(--acc)}
+</style>
+<section class="band research" id="research" aria-labelledby="research-title">
+  <div class="wrap">
+    <div class="rhead"><h2 id="research-title">Research</h2><p>Ongoing lab and independent work at the University of Washington, on sensing, immersive attention, and reliable world models.</p></div>
+    <div class="rl" id="rl"></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about p+p{margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:500}
+.links a{color:var(--acc)}
+@media(max-width:720px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <img src="assets/yuhang.jpg" alt="Yuhang Sun standing outside a university building" loading="lazy">
+    <div>
+      <h2 id="about-title">About</h2>
+      <p style="margin-top:16px">I am a master's student in Technology Innovation (Robotics Track) at the University of Washington, after a B.A. in Product Design at Wuhan University. I start from a person or a body in motion, then build the sensing, software, or learning system it needs, and test whether it works.</p>
+      <p>Teaching assistant for TECHIN 511, Fabrication and Physical Prototyping. Reviewer for the NeurIPS 2026 Workshop on Continual World Models.</p>
+      <div class="links">
+        <a href="../">Academic profile</a>
+        <a href="../SYH_CV.pdf">CV</a>
+        <a href="https://github.com/yhsunhelen">GitHub</a>
+        <a href="mailto:sunyhg@uw.edu">sunyhg@uw.edu</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <span>Yuhang Sun · Seattle</span>
+    <span>Preview draft · case studies for SafeBeat, GazeCook and Lipstick Robot are live; others in progress.</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- auxetic landing: rotating squares ---------- */
+const cv = document.getElementById('skin'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W = 0, H = 0, L = 28, cols = 0, rows = 0, th, ox, oy;
+const ptr = {x: -999, y: -999, tx: -999, ty: -999, on: false, press: false, down: 0};
+function size(){
+  const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  L = W < 720 ? 22 : 30; cols = Math.ceil(W / L) + 2; rows = Math.ceil(H / L) + 2;
+  th = new Float32Array(cols * rows); ox = new Float32Array(cols * rows); oy = new Float32Array(cols * rows);
+  if (still) for (let n = 0; n < 40; n++) frame(0, true);
+}
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointermove', e => { [ptr.tx, ptr.ty] = pos(e); if (!ptr.on){ ptr.x = ptr.tx; ptr.y = ptr.ty; } ptr.on = true; if (still) for (let n = 0; n < 20; n++) frame(0, true); });
+cv.addEventListener('pointerdown', e => { [ptr.tx, ptr.ty] = pos(e); ptr.on = true; ptr.press = true; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+addEventListener('pointerup', () => { ptr.press = false; });
+cv.addEventListener('pointerleave', () => { ptr.on = false; ptr.press = false; });
+function frame(t, once){
+  const s = t / 1000;
+  ptr.x += (ptr.tx - ptr.x) * .18; ptr.y += (ptr.ty - ptr.y) * .18;
+  ptr.down += ((ptr.press ? 1 : ptr.on ? .38 : 0) - ptr.down) * .08;
+  const sig = (W < 720 ? 120 : 170) * (1 + .35 * ptr.down), s2 = 2 * sig * sig;
+  const g = cx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#1c3fd0'); g.addColorStop(.55, '#6b4fd8'); g.addColorStop(1, '#ff9b5a');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  if (ptr.down > .02){
+    const rg = cx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, sig * 1.6);
+    rg.addColorStop(0, `rgba(255,224,150,${(.95 * ptr.down).toFixed(3)})`); rg.addColorStop(1, 'rgba(255,224,150,0)');
+    cx.fillStyle = rg; cx.fillRect(0, 0, W, H);
+  }
+  cx.fillStyle = '#0d0e10'; cx.beginPath();
+  const h = L / 2;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
+    const k = j * cols + i, bx = (i - .5) * L, by = (j - .5) * L;
+    const dx = bx - ptr.x, dy = by - ptr.y, d2 = dx * dx + dy * dy;
+    const f = ptr.down > .01 ? Math.exp(-d2 / s2) * ptr.down : 0;
+    const wave = still ? .1 : .08 + .07 * Math.sin(s * .6 + i * .18 + j * .11) * Math.sin(s * .37 - j * .14);
+    const target = Math.min(.78, wave + f * .72);
+    th[k] += (target - th[k]) * .12;
+    const a = th[k] * ((i + j) % 2 ? 1 : -1);
+    const push = f * L * .9, dl = Math.sqrt(d2) || 1;
+    ox[k] += ((dx / dl) * push - ox[k]) * .15; oy[k] += ((dy / dl) * push - oy[k]) * .15;
+    const px = bx + ox[k], py = by + oy[k], c = Math.cos(a) * h, sn = Math.sin(a) * h;
+    cx.moveTo(px - c + sn, py - sn - c); cx.lineTo(px + c + sn, py + sn - c);
+    cx.lineTo(px + c - sn, py + sn + c); cx.lineTo(px - c - sn, py - sn + c); cx.closePath();
+  }
+  cx.fill();
+  const v = cx.createLinearGradient(0, H * .45, 0, H);
+  v.addColorStop(0, 'rgba(13,14,16,0)'); v.addColorStop(1, 'rgba(13,14,16,.6)');
+  cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+  if (!once && !still && !document.hidden) requestAnimationFrame(frame);
+}
+new ResizeObserver(size).observe(cv); size();
+if (!still) requestAnimationFrame(frame);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+
+
+/* ---------- featured projects with process scrubbing ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FEAT = [
+  {t:'SafeBeat', hue:'#5fd3b0', bd:'#dff2ea', href:'projects/safebeat.html', kicker:'Wearable health · 2024',
+   q:'How might older adults living alone check on their heart without a trip to the clinic?',
+   facts:[['Role','Solo: research, industrial design, prototyping'],['Methods','Journey mapping, form iteration, Arduino ECG prototype, LSTM trained on PhysioNet data'],['Found','Wear tests showed false alarms on normal rhythms and a patch that slipped, leading to an arm band and data-informed thresholds']],
+   st:[['Research','assets/pf/sb-journey.jpg'],['Concept','assets/pf/sb-iterate.jpg'],['Build','assets/pf/sb-demo.jpg'],['Test','assets/pf/sb-armband.jpg'],['Final','assets/pf/sb-render.jpg']]},
+  {t:'GazeCook', hue:'#ff6fae', bd:'#fde4ef', href:'projects/gazecook.html', kicker:'Eye-tracking game · 2024', flip:true,
+   q:'Can eye exercise feel like play instead of one more chore?',
+   facts:[['Role','Solo: research, interaction design, tracking and game build'],['Methods','Interviews and survey, MATLAB pupil tracking, Unreal Engine blueprints'],['Found','A move from bright to dim light broke pupil tracking; fusing extra eye features kept it stable']],
+   st:[['Research','assets/pf/gc-interview.jpg'],['Flow','assets/pf/gc-flow.jpg'],['Track','assets/pf/gc-pupil.jpg'],['Fix','assets/pf/gc-light.jpg'],['Final','assets/pf/gc-ui.jpg',1]]},
+  {t:'BloomTimer', hue:'#ffd166', bd:'#f4efe3', href:'', kicker:'Physical computing · TECHIN 511 · 2025',
+   q:'What if focus time were something you could see across the desk?',
+   facts:[['Role','Team of 3: enclosure design and fabrication'],['Methods','Sketching, linkage prototyping, servo and LED control'],['Found','Four mechanism iterations; a vertical linkage opened the petals more smoothly than a rotating disk']],
+   st:[['Sketch','assets/pf/bt-sketch.jpg'],['Iterate','assets/pf/bt-iteration.jpg'],['Prototype','assets/pf/bt-prototype.jpg'],['Final','assets/bloom-loop.mp4|assets/bloom-poster.jpg',1]]},
+  {t:'Whisper Mist', hue:'#e0a46a', bd:'#f3ede6', href:'', kicker:'Service design · 2024', flip:true,
+   q:'How might a family keep its stories alive at the dinner table?',
+   facts:[['Role','Research, concept, projection and AR prototyping'],['Methods','Interviews, case studies, 45° reflection prototypes, AR test with Kivicube'],['Found','Reflected projections flip upside down, so stored photos have to be pre-rotated before display']],
+   st:[['Concept','assets/pf/wm-concept.jpg'],['Prototype','assets/pf/wm-holo.jpg'],['AR test','assets/pf/wm-ar.jpg'],['Final','assets/pf/wm-render.jpg']]},
+  {t:'Ten Minutes Until Closing', hue:'#7cc4ff', bd:'#0b1a24', href:'interactive/memory-room/index.html', kicker:'VR narrative · 2026', label:'Play the room',
+   q:'A VR narrative set in a swimming pool at closing time, with one room you can play in the browser.',
+   facts:[['Role','Solo: story, Unity, Blender, Three.js'],['Methods','VR prototyping, distance-grab interaction, playtesting'],['Found','Playtesters struggled to discover the controls and often stopped before the end']],
+   st:[['Scene','assets/memory-room.jpg',1]]}
+];
+const feats = document.getElementById('feats');
+feats.innerHTML = FEAT.map((p, i) => {
+  const media = p.st.map(([l, src, cov], k) => {
+    const last = k === p.st.length - 1;
+    if (src.includes('.mp4')) { const [v, po] = src.split('|'); return `<video data-k="${k}" src="${v}" poster="${po}" muted loop playsinline preload="none" class="${last ? 'on' : ''}" aria-hidden="true"></video>`; }
+    return `<img data-k="${k}" src="${src}" alt="${esc(p.t)}: ${esc(l)}" loading="lazy" class="${cov ? 'cover ' : ''}${last ? 'on' : ''}">`;
+  }).join('');
+  const st = p.st.length > 1 ? `<div class="stages" role="group" aria-label="${esc(p.t)} process stages">${p.st.map(([l], k) => `<button type="button" data-k="${k}" aria-pressed="${k === p.st.length - 1}">${esc(l)}</button>`).join('')}</div>` : '';
+  const go = p.href ? `<a class="go" href="${p.href}">${esc(p.label || 'Read the case study')} →</a>` : '<span class="soon">Case study in progress</span>';
+  return `<article class="feat${p.flip ? ' flip' : ''}" style="--hue:${p.hue}">
+    <div class="media-wrap"><div class="media" style="--bd:${p.bd}" data-n="${p.st.length}">${media}</div>${st}</div>
+    <div class="ftext"><p class="kicker">${esc(p.kicker)}</p><h3>${esc(p.t)}</h3><p class="q">${esc(p.q)}</p>
+      <dl class="facts">${p.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${go}</div>
+  </article>`;
+}).join('');
+feats.querySelectorAll('.feat').forEach(f => {
+  const m = f.querySelector('.media'), n = +m.dataset.n, items = [...m.querySelectorAll('[data-k]')], btns = [...f.querySelectorAll('.stages button')];
+  let cur = n - 1;
+  const show = k => { if (k === cur) return; cur = k;
+    items.forEach(el => { const on = +el.dataset.k === k; el.classList.toggle('on', on); if (el.tagName === 'VIDEO') { if (on && !still) el.play().catch(() => {}); else el.pause(); } });
+    btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k))); };
+  if (n > 1) {
+    m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(); show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)))); });
+    m.addEventListener('pointerleave', () => show(n - 1));
+    btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+  }
+  const v = m.querySelector('video');
+  if (v) {
+    m.addEventListener('pointerenter', () => { if (+v.dataset.k === cur && !still) v.play().catch(() => {}); });
+    m.addEventListener('pointerleave', () => v.pause());
+  }
+});
+
+/* ---------- more projects ---------- */
+const MORE = [
+  ['Lipstick Grasping Robot', 'TECHIN 517 · 2026 · Imitation learning, 30-trial evaluation', 'assets/lipstick-evaluation.png', 'projects/lipstick.html', 1],
+  ['FIRST', 'Undergraduate thesis · 2025 · Tactile learning board with NFC and voice', 'assets/first.jpg', ''],
+  ['Zombie Shooter', 'TECHIN 512 · 2025 · Tilt, sound and touch game with haptics', 'assets/zombie-system.jpg', '', 1],
+  ['WhuMap', '2023 · Campus app for tourists and students, two rounds of user testing', 'assets/pf/wh-phone.jpg', '']
+];
+document.getElementById('mgrid').innerHTML = MORE.map(([t, d, img, h, fit]) => {
+  const inner = `<span class="ph"${fit ? ' style="background:#fff"' : ''}><img src="${img}" alt="${esc(t)}" loading="lazy"${fit ? ' style="object-fit:contain;padding:10px"' : ''}></span><h4>${esc(t)}${h ? ' →' : ''}</h4><p>${esc(d)}</p>`;
+  return h ? `<a class="mcard" href="${h}">${inner}</a>` : `<div class="mcard">${inner}</div>`;
+}).join('');
+
+/* ---------- research ---------- */
+const R = [
+  ['Auxetic structures for robotic tactile sensing', 'UbiComp Lab · Advisor Shwetak Patel', 'Sep 2026–', ''],
+  ['Capacitive insole sensing for foot pressure', 'UbiComp Lab · Advisor Shwetak Patel', 'Jul–Sep 2026', ''],
+  ['Attention and mind wandering in VR classrooms', 'NEWT Lab · Advisor Akshay Gadre', 'Mar 2026–', ''],
+  ['Physical experience builds continual spatial world models', 'NeurIPS 2026 Workshop · accepted', 'May 2026–', '../projects/maze-world-model/'],
+  ['Action representation for spatial generalization in robot world models', 'Submitted to Robotics', '2026', '../projects/action-representation/'],
+  ['Temporal safety verification for learned world models', 'Advisor Luyao Niu', 'Apr 2026–', '']
+];
+document.getElementById('rl').innerHTML = R.map(([t, w, d, h]) =>
+  `<div class="rr"><h3>${h ? `<a href="${h}">${esc(t)} →</a>` : esc(t)}</h3><span class="s">${esc(w)}</span><span class="s d">${esc(d)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
