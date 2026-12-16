@@ -8,34 +8,80 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../proj.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
 </head>
 <body>
 <header class="pt"><a class="nm" href="../index.html">Yuhang Sun</a><nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a></nav></header>
 <main>
 <div class="c7 hd"><p class="lb">Service design · Projection and AR prototyping · 2024</p><h1>Whisper Mist</h1>
 <p class="le">When my family looks through old photographs, someone usually starts explaining what happened just outside the frame. I wanted to give those conversations a place at the dinner table.</p></div>
-<div class="c11 hr"><img src="../assets/pf/wm-cover.jpg" alt="A family gathered at a table beside the tabletop projector"></div>
+<div class="c11 hr"><img src="../assets/wm/lamp.png" alt="Whisper Mist tabletop projector with a translucent mountain rim"></div>
+<div class="c7"><section class="demo" id="demo" data-demo="memory" aria-labelledby="demo-title">
+<header><p class="kind">Web demo</p><h2 id="demo-title">Three things I remember</h2><p>Choose a keepsake to uncover a short family story. The illustrations are prompts for this web demo. The original prototype explored projection and AR.</p></header>
+<div class="keepsakes choices" role="group" aria-label="Family keepsakes">
+<button type="button" aria-pressed="false">
+<svg viewBox="0 0 140 100" aria-hidden="true"><g transform="rotate(-15 70 50)" stroke="#993e28"><path d="M48 46 18 28 15 44 19 53 13 66 47 57M92 45 122 30 126 43 121 56 125 70 90 57" fill="#e5a272"/><rect x="39" y="29" width="61" height="45" rx="20" fill="#ba5033"/><path d="M54 31Q68 46 54 72M82 31Q96 46 82 72" fill="none" stroke="#f9dfbe" stroke-width="7"/></g></svg>A sweet</button>
+<button type="button" aria-pressed="false">
+<svg viewBox="0 0 140 100" aria-hidden="true"><g stroke="#765635" fill="#b98c56" transform="rotate(12 70 50)"><path fill-rule="evenodd" d="M58 17a34 34 0 1 0 .1 0M49 42h18v18H49z"/><circle cx="58" cy="51" r="30" fill="none"/><path fill="#caa368" fill-rule="evenodd" d="M85 21a34 34 0 1 0 .1 0M76 46h18v18H76z"/><circle cx="85" cy="55" r="30" fill="none"/><path d="M82 33h6m-3-3v7m-22 15v6m43-6v6M82 76h6" stroke-width="3"/></g></svg>Copper coins</button>
+<button type="button" aria-pressed="false">
+<svg viewBox="0 0 140 100" aria-hidden="true"><g transform="rotate(-8 70 50)"><rect x="22" y="13" width="96" height="76" fill="#fffdf5" stroke="#beae99"/><path fill="#aabcc0" d="M28 19h84v56H28z"/><circle cx="88" cy="35" r="10" fill="#ffe2ad"/><path fill="#637969" d="M28 56 49 37 71 60 94 47 112 57V75H28z"/><path fill="#eed3ab" d="M44 58h23v17H44z"/><path fill="#974b37" d="m39 58 16-12 17 12z"/></g></svg>A photograph</button>
+</div>
+<div class="story" aria-live="polite">
+<p>Choose an object to read the memory it brings back.</p>
+<article hidden><h3>At the door</h3><p>My great-grandfather spoke a dialect I couldn’t understand. When my cousin and I played outside, he would hold out a hand with sweets for us. I knew how to smile back. I wish I had known how to ask him a question.</p><p>What did someone in your family say without words?</p></article>
+<article hidden><h3>What my mother saw</h3><p>My great-grandfather left a few copper coins. To me, they were among the last things I could hold that had belonged to him. My mother remembered playing shuttlecock as a child. I needed her there to make that connection.</p><p>Who would tell a different story about the same object?</p></article>
+<article hidden><h3>Outside the frame</h3><p>When we look through family photographs, I like to ask about the objects in the background. A sewing machine or a cassette player can lead to a story about an ordinary day at home.</p><p>Which detail in an old photograph would you want to explain?</p></article>
+</div>
+</section></div>
 <section class="c7 sc"><h2>A household object with two uses</h2><p>I designed a humidifier that could also display family photographs and play recordings. The family would choose photos on a phone, then switch the tabletop object into projection mode. The mist outlet and translucent top took their shape from a mountain landscape.</p></section>
-<figure class="fg c7">
-  <a class="art" href="../assets/pf/wm-concept.jpg" aria-label="Open full size: Sketch of the mountain-shaped mist outlet and humidifier section"><img src="../assets/pf/wm-concept.jpg" alt="Sketch of the mountain-shaped mist outlet and humidifier section" loading="lazy" decoding="async"></a>
-  <figcaption>An early concept for the tabletop object. <a href="../assets/pf/wm-concept.jpg">View full size ↗</a></figcaption>
-</figure>
-<section class="c7 sc"><h2>Testing the reflection</h2><p>I tried a plastic cup lid and a rectangular acrylic enclosure with a reflector set at 45 degrees. The reflection turned the image upside down. Rotating the source image before display brought it back upright.</p></section>
-<figure class="fg c7">
-  <a class="art" href="../assets/pf/wm-holo.jpg" aria-label="Open full size: Experiments with a cup lid and angled plastic reflector"><img src="../assets/pf/wm-holo.jpg" alt="Experiments with a cup lid and angled plastic reflector" loading="lazy" decoding="async"></a>
-  <figcaption>Testing how the enclosure changes the reflected image. <a href="../assets/pf/wm-holo.jpg">View full size ↗</a></figcaption>
-</figure>
+<div class="plates c11 pair-art" style="--count:2">
+  <figure><a class="art" href="../assets/wm/sketch.png" aria-label="Open full size: Hand-drawn side view of the screen and base"><img src="../assets/wm/sketch.png" alt="Hand-drawn side view of the screen and base" loading="lazy" decoding="async"></a>
+    <figcaption>Early sketch of the display above the base.</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/assembly.png" aria-label="Open full size: Separated upper and lower sections of Whisper Mist"><img src="../assets/wm/assembly.png" alt="Separated upper and lower sections of Whisper Mist" loading="lazy" decoding="async"></a>
+    <figcaption>The upper shell lifts away to reveal the display.</figcaption></figure>
+</div>
+<section class="c7 sc"><h2>Testing the reflection</h2><p>I set a plastic reflector at 45° and tried two enclosures. In the first test, the reflection appeared upside down. Rotating the source image before displaying it brought the reflection upright.</p></section>
+<div class="plates c11 optics" style="--count:4">
+  <figure><a class="art" href="../assets/wm/lid.png" aria-label="Open full size: Clear domed plastic lid on the worktable"><img src="../assets/wm/lid.png" alt="Clear domed plastic lid on the worktable" loading="lazy" decoding="async"></a>
+    <figcaption>01 · Plastic cup lid</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/sheet.png" aria-label="Open full size: Rectangular acrylic panel on the worktable"><img src="../assets/wm/sheet.png" alt="Rectangular acrylic panel on the worktable" loading="lazy" decoding="async"></a>
+    <figcaption>02 · Acrylic sheet</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/lid-test.jpeg" aria-label="Open full size: Pink and blue reflection under the plastic dome"><img src="../assets/wm/lid-test.jpeg" alt="Pink and blue reflection under the plastic dome" loading="lazy" decoding="async"></a>
+    <figcaption>Reflection inside the dome</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/sheet-test.jpeg" aria-label="Open full size: Colored spiral reflected in the rectangular enclosure"><img src="../assets/wm/sheet-test.jpeg" alt="Colored spiral reflected in the rectangular enclosure" loading="lazy" decoding="async"></a>
+    <figcaption>Reflection inside the acrylic enclosure</figcaption></figure>
+</div>
 <section class="c7 sc"><h2>Working with family photographs</h2><p>I also tried arranging figures from old photographs in an AR prototype using Kivicube. Moving the figures relative to one another let me explore how people photographed at different times could share a scene.</p></section>
-<figure class="fg c7">
-  <a class="art" href="../assets/pf/wm-ar.jpg" aria-label="Open full size: Old photographs cut into separate figures for the AR test"><img src="../assets/pf/wm-ar.jpg" alt="Old photographs cut into separate figures for the AR test" loading="lazy" decoding="async"></a>
-  <figcaption>The AR experiment and the reflected image test. <a href="../assets/pf/wm-ar.jpg">View full size ↗</a></figcaption>
-</figure>
-<section class="c7 sc"><h2>At the table</h2><p>In the proposed family ritual, a recent photo opens the conversation. A parent can bring up an older image and tell the story behind it. The storyboard shows how that exchange could unfold.</p></section>
-<figure class="fg c11">
-  <a class="art" href="../assets/pf/wm-story.jpg" aria-label="Open full size: Family members sharing photographs at dinner"><img src="../assets/pf/wm-story.jpg" alt="Family members sharing photographs at dinner" loading="lazy" decoding="async"></a>
-  <figcaption>Use scenario for the proposed device. <a href="../assets/pf/wm-story.jpg">View full size ↗</a></figcaption>
-</figure>
-<nav class="en c7" aria-label="More work"><a href="gazecook.html">← GazeCook</a><a href="zombie-shooter/index.html">Zombie Shooter →</a></nav>
+<div class="plates c11 series" style="--count:4">
+  <figure><a class="art" href="../assets/wm/workbench.png" aria-label="Open full size: Arranging cutouts on a laptop"><img src="../assets/wm/workbench.png" alt="Arranging cutouts on a laptop" loading="lazy" decoding="async"></a>
+    <figcaption>Setting up the scene in Kivicube.</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/layout.png" aria-label="Open full size: Family photographs placed at different depths on a grid"><img src="../assets/wm/layout.png" alt="Family photographs placed at different depths on a grid" loading="lazy" decoding="async"></a>
+    <figcaption>Positioning individual figures.</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/portrait.jpeg" aria-label="Open full size: Single portrait inside the test enclosure"><img src="../assets/wm/portrait.jpeg" alt="Single portrait inside the test enclosure" loading="lazy" decoding="async"></a>
+    <figcaption>Testing a single portrait.</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/group.jpeg" aria-label="Open full size: Family cutouts seen together in the test setup"><img src="../assets/wm/group.jpeg" alt="Family cutouts seen together in the test setup" loading="lazy" decoding="async"></a>
+    <figcaption>Bringing several photographs into the same scene.</figcaption></figure>
+</div>
+<section class="c7 sc"><h2>At the table</h2><p>In the proposed family ritual, a recent photograph opens the conversation. A parent can choose a relative on the family tree, bring up an older image and tell the story behind it.</p></section>
+<div class="plates c7 phones" style="--count:3">
+  <figure><a class="art" href="../assets/wm/family.png" aria-label="Open full size: Family tree interface"><img src="../assets/wm/family.png" alt="Family tree interface" loading="lazy" decoding="async"></a>
+    <figcaption>Choose a relative</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/story.png" aria-label="Open full size: Story and photo interface"><img src="../assets/wm/story.png" alt="Story and photo interface" loading="lazy" decoding="async"></a>
+    <figcaption>Find a memory</figcaption></figure>
+  <figure><a class="art" href="../assets/wm/display.png" aria-label="Open full size: Projection preview in the companion app"><img src="../assets/wm/display.png" alt="Projection preview in the companion app" loading="lazy" decoding="async"></a>
+    <figcaption>Share it at the table</figcaption></figure>
+</div>
+<div class="plates c7 setting" style="--count:1">
+  <figure><a class="art" href="../assets/wm/table.png" aria-label="Open full size: Family sitting around a low table"><img src="../assets/wm/table.png" alt="Family sitting around a low table" loading="lazy" decoding="async"></a>
+    <figcaption>The setting I designed for, a family meal.</figcaption></figure>
+</div>
+<section class="reflection c7"><h2>Reflection</h2>
+<p>The coins only made sense to me when my mother started talking. That changed what I wanted the projector to do. I wanted someone at the table to ask a question while a relative was still there to answer it.</p>
+<p>I could make a photograph appear in the enclosure. I had no way to tell whether the family would stay with the image long enough to share a story.</p>
+<p>I would bring the same photo to two family gatherings, once on its own and once alongside an object someone remembers. Who starts talking, who adds a detail, and when do two versions of the story emerge?</p>
+</section>
+<nav class="en c7" aria-label="More work"><a href="../index.html#work">← All work</a><a href="first.html">FIRST →</a></nav>
 </main>
 </body>
 </html>

@@ -34,3 +34,37 @@
 .fg figcaption a{color:var(--acc);white-space:nowrap}
 .hd + .fg{margin-top:40px}
 @media(min-width:1120px){.c7,.c11{padding-inline:36px}}
+/* Figures sourced individually from the original boards. */
+.plates{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:24px 16px;margin-top:28px;align-items:start}
+.plates figure{margin:0}
+.plates .art{background:#f5f4f1}
+.plates img{display:block;width:100%;height:auto;object-fit:contain}
+.plates figcaption,.board-links{font-size:14px;line-height:1.5;color:var(--mute);margin-top:9px}
+.plates.optics{grid-template-columns:16fr 9fr}
+.plates.optics img{aspect-ratio:4/3}
+.plates.optics figure:nth-child(even) img{aspect-ratio:3/4}
+.pair-art img,.series img,.study img{aspect-ratio:4/3}
+.pair-art .art{background:#dedede}
+.series,.study{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phones img{aspect-ratio:397/864}
+.phones .art{background:transparent}
+.plates.setting{max-width:520px}
+.plates.setting img{aspect-ratio:1}
+.plates.study img{object-fit:contain}
+.plates.sketches img{aspect-ratio:3/4}
+.plates.phases img{aspect-ratio:9/17}
+.plates.phones img{border-radius:6% / 3%}
+.plates .art img{max-width:100%}
+.plates.campus img{aspect-ratio:1.6}
+.plates .art:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.board-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:28px}
+.board-links a{color:var(--acc)}
+@media(max-width:690px){
+  .plates{gap:17px 10px}
+  .plates figcaption{font-size:13px}
+  .plates.phones.four,.plates.sketches,.plates.phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plates.optics{grid-template-columns:1fr}
+  .optics figure:nth-child(3){grid-row:2}
+  .optics figure:nth-child(even){width:78%;margin-inline:auto}
+  .plates.campus,.plates.pair-art,.plates.study{grid-template-columns:1fr}
+}

@@ -8,37 +8,72 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../proj.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
 </head>
 <body>
 <header class="pt"><a class="nm" href="../index.html">Yuhang Sun</a><nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a></nav></header>
 <main>
 <div class="c7 hd"><p class="lb">Eye-tracking game · Solo course project · 2024</p><h1>GazeCook</h1>
 <p class="le">In GazeCook, a blink chops a vegetable. Looking from side to side stirs the pot. Closing your eyes lets the food simmer. I designed the game and built a webcam tracker in MATLAB to explore how these movements could become controls.</p></div>
-<figure class="fg c11">
-  <a class="art" href="../assets/gc/7.svg" aria-label="Open full size: GazeCook cover with a player, the kitchen and gaze prompts"><img src="../assets/gc/7.svg" alt="GazeCook cover with a player, the kitchen and gaze prompts" width="2048" height="768" loading="lazy" decoding="async"></a>
-  <figcaption>GazeCook · Original design boards, 2024. <a href="../assets/gc/7.svg">View full size ↗</a></figcaption>
-</figure>
+<div class="c11"><section class="demo" id="demo" data-demo="cook" aria-labelledby="demo-title">
+<header><p class="kind">Web demo</p><h2 id="demo-title">Cook with your gaze</h2><p>Your pointer stands in for gaze. Click or tap inside the ring to blink, then sweep from left to right to stir. You can also use the buttons. No camera is used.</p></header>
+<div class="kitchen">
+<div class="scene" tabindex="0" role="group" aria-label="Simulated gaze. Move to the highlighted target or use the controls below.">
+<img src="../assets/gc/kitchen.png" alt="Cutting board with a pot behind it">
+<div class="slices" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<span class="aim" aria-hidden="true"></span><span class="cursor" hidden></span>
+</div>
+<div class="cook-info"><p class="stage"></p><p aria-live="polite"></p><button class="action" type="button">Blink to chop</button><button class="restart" type="button">Restart</button></div>
+</div>
+</section></div>
 <section class="c7 sc"><h2>A break that fits between tasks</h2><p>I asked students about screen time and the breaks they took while working. They wanted something short and easy to start. A recipe gave me a sequence of small tasks with a familiar ending.</p></section>
-<figure class="fg c11">
-  <a class="art" href="../assets/gc/7.5.svg" aria-label="Open full size: Background research on screen habits and eye movements"><img src="../assets/gc/7.5.svg" alt="Background research on screen habits and eye movements" width="2048" height="768" loading="lazy" decoding="async"></a>
-  <figcaption>Background research and early movement studies. <a href="../assets/gc/7.5.svg">View full size ↗</a></figcaption>
-</figure>
+<div class="plates c7 " style="--count:1">
+  <figure><a class="art" href="../assets/gc/interviews.jpeg" aria-label="Open full size: A group seated around a table for a student interview"><img src="../assets/gc/interviews.jpeg" alt="A group seated around a table for a student interview" loading="lazy" decoding="async"></a>
+    <figcaption>Interviewing students about the breaks they take during screen work.</figcaption></figure>
+</div>
 <section class="c7 sc"><h2>From a blink to a recipe</h2><p>The player looks at a target and blinks to act on it. While chopping, each blink cuts a vegetable. At the pot, the same gesture drops an ingredient in. Arrows then guide the player’s gaze as they stir. The last step gives the player a reason to close their eyes.</p></section>
-<figure class="fg c11">
-  <a class="art" href="../assets/gc/8.svg" aria-label="Open full size: Interviews, interaction flow and storyboards for the recipe"><img src="../assets/gc/8.svg" alt="Interviews, interaction flow and storyboards for the recipe" width="2048" height="768" loading="lazy" decoding="async"></a>
-  <figcaption>The flow pairs each kitchen action with a prompt. The storyboard explores how to pause and move between steps. <a href="../assets/gc/8.svg">View full size ↗</a></figcaption>
-</figure>
+<div class="plates c11 sketches" style="--count:4">
+  <figure><a class="art" href="../assets/gc/chop.png" aria-label="Open full size: Sketch of vegetables on the cutting board"><img src="../assets/gc/chop.png" alt="Sketch of vegetables on the cutting board" loading="lazy" decoding="async"></a>
+    <figcaption>Cut</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/pour.png" aria-label="Open full size: Sketch of the pot and ingredients"><img src="../assets/gc/pour.png" alt="Sketch of the pot and ingredients" loading="lazy" decoding="async"></a>
+    <figcaption>Transfer</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/stir.png" aria-label="Open full size: Drawing of the simmering pot and timer"><img src="../assets/gc/stir.png" alt="Drawing of the simmering pot and timer" loading="lazy" decoding="async"></a>
+    <figcaption>Stir</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/finish.png" aria-label="Open full size: Drawing of the finished dish"><img src="../assets/gc/finish.png" alt="Drawing of the finished dish" loading="lazy" decoding="async"></a>
+    <figcaption>Serve</figcaption></figure>
+</div>
 <section class="c7 sc"><h2>Keeping the cursor in reach</h2><p>My MATLAB prototype located the eyes in each webcam frame and tracked both pupils. When the room grew darker, the estimated gaze point drifted. I added other eye features to the tracker. A separate issue kept the cursor inside a small part of the display, so I mapped its movement to the full screen dimensions.</p></section>
-<figure class="fg c11">
-  <a class="art" href="../assets/gc/9.svg" aria-label="Open full size: Pupil detection under different lighting conditions and Unreal Engine Blueprints"><img src="../assets/gc/9.svg" alt="Pupil detection under different lighting conditions and Unreal Engine Blueprints" width="2048" height="768" loading="lazy" decoding="async"></a>
-  <figcaption>Tracking tests alongside the Unreal Engine logic for cutting, grabbing and dragging. <a href="../assets/gc/9.svg">View full size ↗</a></figcaption>
-</figure>
-<section class="c7 sc"><h2>What the player sees</h2><p>The recipe lists the ingredients across the top. A ring on the cutting board shows where the tracker thinks the player is looking. The prompts on the right explain what to do next.</p></section>
-<figure class="fg c11">
-  <a class="art" href="../assets/gc/10.svg" aria-label="Open full size: Kitchen interface showing ingredients, gaze indicator and action prompts"><img src="../assets/gc/10.svg" alt="Kitchen interface showing ingredients, gaze indicator and action prompts" width="2048" height="768" loading="lazy" decoding="async"></a>
-  <figcaption>Final interface and the four cooking actions. <a href="../assets/gc/10.svg">View full size ↗</a></figcaption>
-</figure>
-<nav class="en c7" aria-label="More work"><a href="lipstick.html">← Lipstick Grasping Robot</a><a href="whisper-mist.html">Whisper Mist →</a></nav>
+<div class="plates c7 study" style="--count:2">
+  <figure><a class="art" href="../assets/gc/calibration.png" aria-label="Open full size: Both pupils marked with circles during calibration"><img src="../assets/gc/calibration.png" alt="Both pupils marked with circles during calibration" loading="lazy" decoding="async"></a>
+    <figcaption>Locating both pupils.</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/pupil-test.png" aria-label="Open full size: A webcam eye crop with pupil markers"><img src="../assets/gc/pupil-test.png" alt="A webcam eye crop with pupil markers" loading="lazy" decoding="async"></a>
+    <figcaption>Tracking gaze across a frame.</figcaption></figure>
+</div>
+<div class="plates c11 study" style="--count:2">
+  <figure><a class="art" href="../assets/gc/cut-blueprint.png" aria-label="Open full size: Unreal Engine Blueprint nodes for cutting an ingredient"><img src="../assets/gc/cut-blueprint.png" alt="Unreal Engine Blueprint nodes for cutting an ingredient" loading="lazy" decoding="async"></a>
+    <figcaption>Cutting an ingredient in Unreal Engine.</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/grab-blueprint.png" aria-label="Open full size: Unreal Engine Blueprint nodes for grabbing an object"><img src="../assets/gc/grab-blueprint.png" alt="Unreal Engine Blueprint nodes for grabbing an object" loading="lazy" decoding="async"></a>
+    <figcaption>Picking up and releasing an ingredient.</figcaption></figure>
+</div>
+<section class="c7 sc"><h2>What the player sees</h2><p>As the player moves from the cutting board to the pot, the camera brings the next action into view. A blink that cut the vegetable a moment ago can now release it into the water.</p></section>
+<div class="plates c7 phases" style="--count:4">
+  <figure><a class="art" href="../assets/gc/cut-stage.png" aria-label="Open full size: Ingredient on the cutting board"><img src="../assets/gc/cut-stage.png" alt="Ingredient on the cutting board" loading="lazy" decoding="async"></a>
+    <figcaption>Cut</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/grab-stage.png" aria-label="Open full size: Vegetable held over the pot"><img src="../assets/gc/grab-stage.png" alt="Vegetable held over the pot" loading="lazy" decoding="async"></a>
+    <figcaption>Transfer</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/stir-stage.png" aria-label="Open full size: Vegetables floating in the pot"><img src="../assets/gc/stir-stage.png" alt="Vegetables floating in the pot" loading="lazy" decoding="async"></a>
+    <figcaption>Stir</figcaption></figure>
+  <figure><a class="art" href="../assets/gc/boil-stage.png" aria-label="Open full size: Cooking pot at the simmering stage"><img src="../assets/gc/boil-stage.png" alt="Cooking pot at the simmering stage" loading="lazy" decoding="async"></a>
+    <figcaption>Simmer</figcaption></figure>
+</div>
+<nav class="board-links c7" aria-label="Original GazeCook boards"><span>Original SVG boards</span><a href="../assets/gc/7.svg">Cover ↗</a><a href="../assets/gc/7.5.svg">Research ↗</a><a href="../assets/gc/8.svg">Storyboard ↗</a><a href="../assets/gc/9.svg">Technical tests ↗</a><a href="../assets/gc/10.svg">Final interface ↗</a></nav>
+<section class="reflection c7"><h2>Reflection</h2>
+<p>In a recipe, a blink can be both ordinary and consequential. A blink that happens while I am reading the instructions can look just like one meant to chop a vegetable.</p>
+<p>A change in room lighting also shifted the cursor. Even a deliberate blink could act on the wrong ingredient if the tracker had drifted.</p>
+<p>Would a brief highlight before each action help players catch mistakes? I would compare missed actions and unintended cuts with and without the highlight under two lighting conditions.</p>
+</section>
+<nav class="en c7" aria-label="More work"><a href="safebeat.html">← SafeBeat</a><a href="bloomtimer.html">BloomTimer →</a></nav>
 </main>
 </body>
 </html>

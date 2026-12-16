@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../proj.css">
+<link rel="stylesheet" href="demos.css">
 </head>
 <body>
 <header class="pt"><a class="nm" href="../index.html">Yuhang Sun</a><nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a></nav></header>
@@ -18,8 +19,13 @@
 <div class="c7">
 <section class="sc"><h2>Approach</h2><p>We collected 365 teleoperated demonstrations (about 230 of them mine) and trained an ACT policy. To help a small object stand out, a fine-tuned YOLO detector highlights the lipstick in each training frame.</p></section>
 <section class="sc"><h2>Results</h2><p>In 30 trials, 15 grasps succeeded: 6/10 in normal light, 6/10 in bright light, and 3/10 in dim light. Of the 15 failures, 9 were near misses, where the gripper reached the right place but closed slightly off; the other 6 went to the wrong position.</p><figure class="fg"><img src="../assets/lipstick-failures.png" alt="Failure modes across the 30 trials" loading="lazy"><figcaption>Failure modes across lighting conditions.</figcaption></figure></section>
-<section class="sc"><h2>Next</h2><p>A close-range correction step using the arm camera targets the near misses; varying light during data collection targets the dim-light drop. A policy trained without highlighting is needed to show whether the attention step helps.</p><p class="lk"><a href="https://youtube.com/shorts/cm_CcP5KEg0?feature=share">Video</a><a href="https://github.com/shirley-goose/517final_lipstick_picker">Code</a></p></section>
-<nav class="en" aria-label="More work"><a href="bloomtimer.html">← BloomTimer</a><a href="gazecook.html">GazeCook →</a></nav>
+<div class="lk"><a href="https://youtube.com/shorts/cm_CcP5KEg0?feature=share">Video</a><a href="https://github.com/shirley-goose/517final_lipstick_picker">Code</a></div>
+<section class="reflection"><h2>Reflection</h2>
+<p>Watching the gripper close beside the lipstick made me separate reaching the right neighborhood from aligning the last few millimeters. Nine of the fifteen failed trials were near misses.</p>
+<p>The lighting comparison exposed a drop in dim light, but we did not train a matched policy without the visual highlight. I can’t isolate its effect from these trials.</p>
+<p>I would compare policies trained on the same demonstrations with and without highlighting. Does it reduce wrong-location errors, or would a final correction from the wrist camera help more?</p>
+</section>
+<nav class="en" aria-label="More work"><a href="bloomtimer.html">← BloomTimer</a><a href="zombie-shooter/index.html">Zombie Shooter →</a></nav>
 </div>
 </main>
 

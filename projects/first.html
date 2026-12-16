@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../proj.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
 </head>
 <body>
 <header class="pt"><a class="nm" href="../index.html">Yuhang Sun</a><nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a></nav></header>
@@ -17,6 +19,21 @@
 <p class="le">Two stars can have the same outline and feel entirely different. FIRST is a tactile learning board that lets children with visual impairments explore a shape with their hands, then hear what they have found.</p>
 <dl class="mt"><div><dt>My role</dt><dd>NFC recognition, audio playback and voice guidance</dd></div><div><dt>Team</dt><dd>Three students</dd></div><div><dt>Prototype</dt><dd>Arduino Uno, PN532, DFPlayer Mini</dd></div></dl></div>
 <div class="c11 hr"><img src="../assets/fi/board.webp" alt="A mint green board with a square, triangle, star and circle in four recessed spaces"></div>
+<div class="c7"><section class="demo" id="demo" data-demo="tiles" aria-labelledby="demo-title">
+<header><p class="kind">Web demo</p><h2 id="demo-title">Listen to a tile</h2><p>Tap a tile to play a sample lesson. These synthesized voices illustrate the audio interaction. On the physical board, an NFC reader identifies the tile.</p></header>
+<div class="pieces choices" role="group" aria-label="Play a shape’s spoken prompt">
+<button type="button" data-audio="../assets/fi/circle.wav" aria-pressed="false"><span style="background-position:15.7% 3.5%"></span>Circle</button>
+<button type="button" data-audio="../assets/fi/star.wav" aria-pressed="false"><span style="background-position:35.4% 33.5%"></span>Star</button>
+<button type="button" data-audio="../assets/fi/square.wav" aria-pressed="false"><span style="background-position:57.7% 63%"></span>Square</button>
+<button type="button" data-audio="../assets/fi/triangle.wav" aria-pressed="false"><span style="background-position:80% 33.5%"></span>Triangle</button>
+</div>
+<div class="prompt"><p aria-live="polite">Choose a shape to hear a sample lesson.</p><button type="button" class="action" disabled>Replay</button></div>
+<audio preload="none"></audio>
+<template>A circle. Trace the edge with your finger. Can you find a corner?</template>
+<template>A star. Follow the edge and count the five points. Can you feel the dots inside?</template>
+<template>A square. All four sides are the same length. Follow the waves across the middle.</template>
+<template>A triangle. Find the three corners, then trace the stripes with your finger.</template>
+</section></div>
 <section class="c7 sc"><h2>Finding the controls by touch</h2><p>The board has four recessed spaces in a two-by-two grid. A raised ripple marks the center of each empty space. A child can follow the rim with a finger, find the center and set a tile down. A pair of triangular buttons between the spaces lets the child confirm a choice.</p></section>
 <figure class="fg c11"><div class="rw" style="--n:2"><a class="art" href="../assets/fi/wells.png"><img src="../assets/fi/wells.png" alt="Raised concentric ripples in each space and the central buttons" loading="lazy"></a><a class="art" href="../assets/fi/controls.png"><img src="../assets/fi/controls.png" alt="Voice button, volume dial and power switch at the top of the board" loading="lazy"></a></div><figcaption>The spaces have raised borders. A separate strip along the top groups the voice button, volume dial and Braille-marked power switch.</figcaption></figure>
 <section class="c7 sc"><h2>Separating shape from texture</h2><p>The basic set includes circles, stars, squares and triangles. Each outline comes in four surface variations. A child can trace a star’s points, then run a finger across the face to compare dots with ridges. Keeping the outline the same makes it possible to ask a second question about texture.</p></section>
@@ -41,7 +58,12 @@
   <figcaption>System architecture. The voice assistant handles spoken questions separately from tile recognition. <a href="../assets/fi/diagram.webp">View full size ↗</a></figcaption>
 </figure>
 <section class="c7 sc"><h2>What we tested</h2><p>In a preliminary campus trial, participants covered their eyes and tried to locate a space, place a tile and listen for a response. This helped us check the placement and playback sequence. We still need to test with children with visual impairments and their caregivers to learn which textures they can distinguish and how much spoken guidance they need.</p></section>
-<nav class="en c7" aria-label="More work"><a href="safebeat.html">← SafeBeat</a><a href="bloomtimer.html">BloomTimer →</a></nav>
+<section class="reflection c7"><h2>Reflection</h2>
+<p>A child can learn a great deal about a tile before it reaches the reader. Tracing a corner or comparing two textures takes time, but the electronics only register the moment the tile lands.</p>
+<p>The campus trial helped me check whether the board responded. It couldn’t tell me when speech would interrupt a child’s own exploration.</p>
+<p>How could the board adapt its feedback without interrupting discovery? I would compare immediate narration with a short confirmation followed by speech on request, letting children choose which to use again.</p>
+</section>
+<nav class="en c7" aria-label="More work"><a href="whisper-mist.html">← Whisper Mist</a><a href="safebeat.html">SafeBeat →</a></nav>
 </main>
 
 </body>

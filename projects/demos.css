@@ -1,0 +1,64 @@
+.demo{margin-top:42px;border-block:1px solid var(--line);padding-block:20px 24px}
+.demo .kind,.demo .stage{font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.025em}
+.demo h2,.reflection h2{font-size:22px;line-height:1.25;margin:6px 0 8px}
+.demo header>p:last-child,.demo .prompt,.cook-info{font-size:15px;color:var(--mute)}
+.demo header{margin-bottom:20px}
+.demo button{font:inherit;cursor:pointer;color:inherit;border:0;background:transparent;touch-action:manipulation}
+.demo button:focus-visible,.demo .scene:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.demo button:disabled{opacity:.45;cursor:default}
+.demo .action{background:var(--acc);color:var(--bg);font-weight:500;padding:8px 16px;border-radius:6px;min-height:42px;flex:none}
+.demo button[aria-pressed]{border:1px solid transparent;border-radius:8px;padding:10px 4px;line-height:1.35}
+.demo button[aria-pressed]:hover{border-color:var(--mute)}
+.demo button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--acc-bg)}
+.choices{display:grid;gap:8px;font-size:15px}
+.keepsakes{grid-template-columns:repeat(3,1fr);font-family:Georgia,serif;font-size:17px}
+.keepsakes svg{display:block;width:100%;max-width:140px;margin:0 auto 6px}
+.keepsakes button:not([aria-pressed=true]){background:#f7f2e9;color:#48362c}
+.story{margin-top:18px;min-height:52px}
+.story h3{font:normal 23px Georgia,serif}
+.story p{margin:10px 0}
+.story article p:last-child{color:var(--mute);font-style:italic}
+.pieces{grid-template-columns:repeat(4,1fr);background:#f8f6e8;border-radius:12px;padding:12px;color:#473f31}
+.pieces button span{display:block;width:100%;max-width:98px;margin:0 auto 8px;aspect-ratio:1;background:url('../assets/fi/textures.jpeg') no-repeat;background-size:624% auto;border-radius:10px}
+.pieces button[aria-pressed=true]{color:var(--ink)}
+.prompt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.prompt p{color:var(--ink)}
+.lights{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:16px}
+.lights img{width:100%;aspect-ratio:885/739;object-fit:contain;background:#eee}
+.lights button[aria-pressed]{text-align:left;padding:11px 8px}
+.lights i{display:inline-block;height:12px;width:12px;margin:0 9px 0 4px;border-radius:50%}
+.demo[data-demo="cook"]{max-width:830px;margin-inline:auto}
+.scene{position:relative;aspect-ratio:1504/785;overflow:hidden;touch-action:pan-y;cursor:crosshair;background:#312621}
+.scene img{width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.scene.closeup img{object-fit:contain}
+.slices{display:none;position:absolute;left:47%;top:72%;width:13%;height:7%;gap:4%;pointer-events:none}
+.chopped .slices{display:flex}
+.slices i{width:22%;border-radius:50%;background:radial-gradient(ellipse,#ef902a 28%,#ffb759 32%,#ef7c20 66%);box-shadow:1px 2px 2px #5f301c}
+.slices i:nth-child(even){transform:translateY(18%) rotate(24deg)}
+.slices i:first-child{transform:translateY(-12%) rotate(-28deg)}
+@media(prefers-reduced-motion:no-preference){
+  .chopped .slices{animation:chop .24s ease-out}
+  @keyframes chop{from{transform:scale(.6) translateY(-35%)}}
+}
+.scene.done img{opacity:.45}
+.scene.done::after{content:'Soup is ready';position:absolute;inset:0;display:grid;place-items:center;font:26px Georgia,serif;color:white}
+.scene span{position:absolute;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%}
+.aim{width:max(48px,16%);aspect-ratio:1;border:3px solid #fff;box-shadow:0 0 0 2px #4e3227,inset 0 0 0 2px #4e3227;background:#ffdf7926}
+.cursor{width:15px;height:15px;background:#ffdf79;box-shadow:0 0 0 2px #472012}
+.cook-info{margin-top:16px}
+.cook-info p+p{margin:4px 0 12px;color:var(--ink)}
+.cook-info .restart{margin-left:15px;text-decoration:underline}
+.reflection{padding-top:48px}
+.reflection p+p{margin-top:14px}
+.reflection p:last-child{padding-left:16px;border-left:2px solid var(--acc)}
+@media(max-width:540px){
+  .pieces,.lights .choices{grid-template-columns:repeat(2,1fr)}
+  .lights{grid-template-columns:1fr}
+  .lights img{max-height:230px}
+  .lights .choices,.keepsakes{font-size:14px}
+  .lights button[aria-pressed]{padding:11px 3px}
+  .lights i{margin:0 5px 0 0}
+  .keepsakes{gap:4px}
+  .prompt{flex-wrap:wrap}
+  .prompt p{flex:1 1 175px}
+}

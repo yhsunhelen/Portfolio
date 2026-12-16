@@ -38,7 +38,6 @@ a.c:hover img{transform:scale(1.025)}
 a.c:hover h3{color:var(--acc)}
 .c .lb{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .c .d{margin-top:6px;font-size:15px;color:var(--ink);max-width:48ch}
-.c img.gc-cover{object-position:left center}
 .og{margin-top:34px}
 .og h3{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:10px}
 .og details{border-top:1px solid var(--line)}
@@ -52,22 +51,82 @@ a.c:hover h3{color:var(--acc)}
 @media(max-width:650px){.og summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px}.og summary span{grid-row:2;margin:0;text-align:left}.og summary::after{grid-column:2;grid-row:1}}
 .c .lb b{font-weight:500;color:var(--acc)}
 .ft{margin-top:80px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.g article{display:flex;flex-direction:column;align-items:flex-start}
+.g article .c{width:100%}
+.try{display:inline-block;margin-top:10px;color:var(--acc);text-decoration:none;font-size:14px}
+.try:hover{text-decoration:underline}
+.g.others{margin-top:40px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g.others{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g.others{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="tb"><a class="nm" href="#">Yuhang Sun</a><nav aria-label="Main"><a href="#research">Research</a><a href="#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a><a href="mailto:sunyhg@uw.edu">Contact</a></nav></header>
+<header class="tb"><a class="nm" href="#">Yuhang Sun</a><nav aria-label="Main"><a href="#work">Design &amp; Engineering</a><a href="#research">Research</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a><a href="mailto:sunyhg@uw.edu">Contact</a></nav></header>
 
 <div class="band-a"><canvas id="skin" aria-label="Interactive auxetic surface: rotating squares open where you press"></canvas></div>
 
 <section class="bio" aria-label="About">
   <h1>Yuhang Sun</h1>
   <div>
-    <p>I design and build interfaces where bodies, materials, and machines meet, and study how robots and interfaces sense the physical world, through soft materials, wearables, immersive environments, and learned world models.</p>
+    <p>I started in product design and now study robotics at the University of Washington. I build objects that respond to touch, movement and sound. I’m interested in what those responses make possible, from a child exploring a shape to a family sharing a memory.</p>
     <p>M.S. Technology Innovation (Robotics), University of Washington · B.A. Product Design, Wuhan University.</p>
     <div class="ln"><a href="mailto:sunyhg@uw.edu">sunyhg@uw.edu</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a><a href="https://github.com/yhsunhelen">GitHub</a><a href="https://yhsunhelen.github.io/yhsun.github.io/">Academic profile</a></div>
   </div>
 </section>
+
+<h2 class="sh" id="work">Design &amp; Engineering</h2>
+<div class="g two" id="grid">
+  <article>
+  <a class="c" href="projects/whisper-mist.html">
+    <span class="im"><img src="assets/wm/lamp.png" alt="" loading="lazy"></span>
+    <h3>Whisper Mist</h3><span class="lb">Family memory · 2024</span><p class="d">A few copper coins made me wonder how objects could help families tell stories at the dinner table.</p>
+  </a>
+    <a class="try" href="projects/whisper-mist.html#demo">Explore three memories →</a>
+  </article>
+  <article>
+  <a class="c" href="projects/first.html">
+    <span class="im"><img src="assets/fi/hero.webp" alt="" loading="lazy"></span>
+    <h3>FIRST</h3><span class="lb">Accessible learning · Undergraduate thesis · 2025</span><p class="d">Children explore raised shapes and textures, then place a tile on the board to hear its name and a short lesson.</p>
+  </a>
+    <a class="try" href="projects/first.html#demo">Listen to the tiles →</a>
+  </article>
+  <article>
+  <a class="c" href="projects/safebeat.html">
+    <span class="im" style="background:#eee"><img src="assets/sb/bar-render.webp" style="object-fit:contain" alt="" loading="lazy"></span>
+    <h3>SafeBeat</h3><span class="lb">Wearable health hardware · 2024</span><p class="d">A wearable ECG prototype with light signals and a companion app concept for families.</p>
+  </a>
+    <a class="try" href="projects/safebeat.html#demo">Switch the lights →</a>
+  </article>
+  <article>
+  <a class="c" href="projects/gazecook.html">
+    <span class="im"><img src="assets/gc/kitchen.png" alt="" loading="lazy"></span>
+    <h3>GazeCook</h3><span class="lb">Eye-tracking game · 2024</span><p class="d">Blink to chop vegetables, follow the arrows to stir, and close your eyes to let the pot simmer.</p>
+  </a>
+    <a class="try" href="projects/gazecook.html#demo">Try gaze control →</a>
+  </article>
+</div>
+<div class="g others">
+  <a class="c" href="projects/bloomtimer.html">
+    <span class="im"><img src="assets/bloom-overview.jpg" alt="" loading="lazy"></span>
+    <h3>BloomTimer</h3><span class="lb">Tangible interface · 2025</span><p class="d">A flower opens petal by petal to show how much of a focus session has passed.</p>
+  </a>
+  <a class="c" href="projects/lipstick.html">
+    <span class="im"><img class="ct" src="assets/lipstick-evaluation.png" alt="" loading="lazy"></span>
+    <h3>Lipstick Grasping Robot</h3><span class="lb">Robot imitation learning · 2026</span><p class="d">A pick-and-place task on SO-101 arms, tested in 30 trials across three lighting conditions.</p>
+  </a>
+  <a class="c" href="projects/zombie-shooter/index.html">
+    <span class="im"><img class="ct" src="projects/zombie-shooter/system-block-diagram.jpg" alt="Zombie Shooter system block diagram" loading="lazy"></span>
+    <h3>Zombie Shooter</h3><span class="lb">Physical computing · TECHIN 512 · 2025</span><p class="d">A handheld game controlled by tilting the device, making sounds and touching a pad.</p>
+  </a>
+  <a class="c" href="projects/whumap.html">
+    <span class="im" style="background:#efeafb;display:flex;justify-content:center;align-items:center;gap:6%">
+      <img src="assets/wh/density.svg" style="object-fit:contain;width:30%;height:86%" alt="" loading="lazy">
+      <img src="assets/wh/suggestion.svg" style="object-fit:contain;width:30%;height:86%" alt="" loading="lazy">
+    </span>
+    <h3>WhuMap</h3><span class="lb">Campus navigation · 2023</span><p class="d">Students and visitors can check crowd density, find facilities and suggest campus improvements.</p>
+  </a>
+</div>
 
 <h2 class="sh" id="research">Research</h2>
 <div class="g two">
@@ -89,42 +148,6 @@ a.c:hover h3{color:var(--acc)}
     <p>I compare the trajectories a world model predicts with the ones an agent actually follows. I use temporal logic to identify cases where a prediction satisfies a safety constraint but the observed trajectory violates it.</p>
   </details>
 </section>
-
-<h2 class="sh" id="work">Design &amp; Engineering</h2>
-<div class="g" id="grid">
-  <a class="c" href="projects/safebeat.html">
-    <span class="im"><img src="assets/sb/hero.webp" alt="" loading="lazy"></span>
-    <h3>SafeBeat</h3><span class="lb">Wearable health hardware · 2024</span><p class="d">A wearable ECG prototype with light signals and an app for family members.</p>
-  </a>
-  <a class="c" href="projects/first.html">
-    <span class="im"><img src="assets/fi/hero.webp" alt="" loading="lazy"></span>
-    <h3>FIRST</h3><span class="lb">Accessible learning · Undergraduate thesis · 2025</span><p class="d">Children explore raised shapes and textures, then place a tile on the board to hear its name and a short lesson.</p>
-  </a>
-  <a class="c" href="projects/bloomtimer.html">
-    <span class="im"><img src="assets/bloom-overview.jpg" alt="" loading="lazy"></span>
-    <h3>BloomTimer</h3><span class="lb">Tangible interface · 2025</span><p class="d">A flower opens petal by petal to show how much of a focus session has passed.</p>
-  </a>
-  <a class="c" href="projects/lipstick.html">
-    <span class="im"><img class="ct" src="assets/lipstick-evaluation.png" alt="" loading="lazy"></span>
-    <h3>Lipstick Grasping Robot</h3><span class="lb">Robot imitation learning · 2026</span><p class="d">A pick-and-place task on SO-101 arms, tested in 30 trials across three lighting conditions.</p>
-  </a>
-  <a class="c" href="projects/gazecook.html">
-    <span class="im"><img class="gc-cover" src="assets/gc/7.svg" alt="" loading="lazy"></span>
-    <h3>GazeCook</h3><span class="lb">Eye-tracking game · 2024</span><p class="d">Blink to chop vegetables, follow the arrows to stir, and close your eyes to let the pot simmer.</p>
-  </a>
-  <a class="c" href="projects/whisper-mist.html">
-    <span class="im"><img src="assets/pf/wm-cover.jpg" alt="" loading="lazy"></span>
-    <h3>Whisper Mist</h3><span class="lb">Family memory · 2024</span><p class="d">A tabletop projector brings family photographs and recorded voices to the dinner table.</p>
-  </a>
-  <a class="c" href="projects/zombie-shooter/index.html">
-    <span class="im"><img class="ct" src="projects/zombie-shooter/system-block-diagram.jpg" alt="Zombie Shooter system block diagram" loading="lazy"></span>
-    <h3>Zombie Shooter</h3><span class="lb">Physical computing · TECHIN 512 · 2025</span><p class="d">A handheld game controlled by tilting the device, making sounds and touching a pad.</p>
-  </a>
-  <a class="c" href="projects/whumap.html">
-    <span class="im"><img src="assets/pf/wh-cover.jpg" alt="" loading="lazy"></span>
-    <h3>WhuMap</h3><span class="lb">Campus navigation · 2023</span><p class="d">Students and visitors can check crowd density, find facilities and suggest campus improvements.</p>
-  </a>
-</div>
 
 <footer class="ft"><span>Yuhang Sun · Seattle</span><a href="mailto:sunyhg@uw.edu" style="color:var(--acc)">sunyhg@uw.edu</a></footer>
 </div>
