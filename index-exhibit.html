@@ -31,7 +31,7 @@
   <canvas id="skin" aria-label="Interactive auxetic surface: a field of rotating squares that opens and lets light through wherever you press"></canvas>
   <nav aria-label="Main">
     <a class="mark" href="#top">Yuhang Sun</a>
-    <span class="nl"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="../">Academic profile</a></span>
+    <span class="nl"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="https://yhsunhelen.github.io/yhsun.github.io/">Academic profile</a></span>
   </nav>
   <div class="title">
     <h1>Yuhang<br>Sun</h1>
@@ -140,8 +140,8 @@
       <p style="margin-top:16px">I am a master's student in Technology Innovation (Robotics Track) at the University of Washington, after a B.A. in Product Design at Wuhan University. I start from a person or a body in motion, then build the sensing, software, or learning system it needs, and test whether it works.</p>
       <p>Teaching assistant for TECHIN 511, Fabrication and Physical Prototyping. Reviewer for the NeurIPS 2026 Workshop on Continual World Models.</p>
       <div class="links">
-        <a href="../">Academic profile</a>
-        <a href="../SYH_CV.pdf">CV</a>
+        <a href="https://yhsunhelen.github.io/yhsun.github.io/">Academic profile</a>
+        <a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a>
         <a href="https://github.com/yhsunhelen">GitHub</a>
         <a href="mailto:sunyhg@uw.edu">sunyhg@uw.edu</a>
       </div>
@@ -226,19 +226,15 @@ const FEAT = [
   {t:'GazeCook', hue:'#ff6fae', bd:'#fde4ef', href:'projects/gazecook.html', kicker:'Eye-tracking game · 2024', flip:true,
    q:'Can eye exercise feel like play instead of one more chore?',
    facts:[['Role','Solo: research, interaction design, tracking and game build'],['Methods','Interviews and survey, MATLAB pupil tracking, Unreal Engine blueprints'],['Found','A move from bright to dim light broke pupil tracking; fusing extra eye features kept it stable']],
-   st:[['Research','assets/pf/gc-interview.jpg'],['Flow','assets/pf/gc-flow.jpg'],['Track','assets/pf/gc-pupil.jpg'],['Fix','assets/pf/gc-light.jpg'],['Final','assets/pf/gc-ui.jpg',1]]},
-  {t:'BloomTimer', hue:'#ffd166', bd:'#f4efe3', href:'', kicker:'Physical computing · TECHIN 511 · 2025',
+   st:[['Cover','assets/gc/7.svg'],['Research','assets/gc/7.5.svg'],['Flow','assets/gc/8.svg'],['Tracking','assets/gc/9.svg'],['Final','assets/gc/10.svg']]},
+  {t:'BloomTimer', hue:'#ffd166', bd:'#f4efe3', href:'projects/bloomtimer.html', kicker:'Physical computing · TECHIN 511 · 2025',
    q:'What if focus time were something you could see across the desk?',
    facts:[['Role','Team of 3: enclosure design and fabrication'],['Methods','Sketching, linkage prototyping, servo and LED control'],['Found','Four mechanism iterations; a vertical linkage opened the petals more smoothly than a rotating disk']],
    st:[['Sketch','assets/pf/bt-sketch.jpg'],['Iterate','assets/pf/bt-iteration.jpg'],['Prototype','assets/pf/bt-prototype.jpg'],['Final','assets/bloom-loop.mp4|assets/bloom-poster.jpg',1]]},
-  {t:'Whisper Mist', hue:'#e0a46a', bd:'#f3ede6', href:'', kicker:'Service design · 2024', flip:true,
+  {t:'Whisper Mist', hue:'#e0a46a', bd:'#f3ede6', href:'projects/whisper-mist.html', kicker:'Service design · 2024', flip:true,
    q:'How might a family keep its stories alive at the dinner table?',
    facts:[['Role','Research, concept, projection and AR prototyping'],['Methods','Interviews, case studies, 45° reflection prototypes, AR test with Kivicube'],['Found','Reflected projections flip upside down, so stored photos have to be pre-rotated before display']],
    st:[['Concept','assets/pf/wm-concept.jpg'],['Prototype','assets/pf/wm-holo.jpg'],['AR test','assets/pf/wm-ar.jpg'],['Final','assets/pf/wm-render.jpg']]},
-  {t:'Ten Minutes Until Closing', hue:'#7cc4ff', bd:'#0b1a24', href:'interactive/memory-room/index.html', kicker:'VR narrative · 2026', label:'Play the room',
-   q:'A VR narrative set in a swimming pool at closing time, with one room you can play in the browser.',
-   facts:[['Role','Solo: story, Unity, Blender, Three.js'],['Methods','VR prototyping, distance-grab interaction, playtesting'],['Found','Playtesters struggled to discover the controls and often stopped before the end']],
-   st:[['Scene','assets/memory-room.jpg',1]]}
 ];
 const feats = document.getElementById('feats');
 feats.innerHTML = FEAT.map((p, i) => {
@@ -276,9 +272,9 @@ feats.querySelectorAll('.feat').forEach(f => {
 /* ---------- more projects ---------- */
 const MORE = [
   ['Lipstick Grasping Robot', 'TECHIN 517 · 2026 · Imitation learning, 30-trial evaluation', 'assets/lipstick-evaluation.png', 'projects/lipstick.html', 1],
-  ['FIRST', 'Undergraduate thesis · 2025 · Tactile learning board with NFC and voice', 'assets/first.jpg', ''],
-  ['Zombie Shooter', 'TECHIN 512 · 2025 · Tilt, sound and touch game with haptics', 'assets/zombie-system.jpg', '', 1],
-  ['WhuMap', '2023 · Campus app for tourists and students, two rounds of user testing', 'assets/pf/wh-phone.jpg', '']
+  ['FIRST', 'Undergraduate thesis · 2025 · Tactile learning board with NFC and voice', 'assets/first.jpg', 'projects/first.html'],
+  ['Zombie Shooter', 'TECHIN 512 · 2025 · Tilt, sound and touch game with haptics', 'assets/zombie-system.jpg', 'projects/zombie-shooter/index.html', 1],
+  ['WhuMap', '2023 · Campus app for tourists and students, two rounds of user testing', 'assets/pf/wh-phone.jpg', 'projects/whumap.html']
 ];
 document.getElementById('mgrid').innerHTML = MORE.map(([t, d, img, h, fit]) => {
   const inner = `<span class="ph"${fit ? ' style="background:#fff"' : ''}><img src="${img}" alt="${esc(t)}" loading="lazy"${fit ? ' style="object-fit:contain;padding:10px"' : ''}></span><h4>${esc(t)}${h ? ' →' : ''}</h4><p>${esc(d)}</p>`;
@@ -290,8 +286,8 @@ const R = [
   ['Auxetic structures for robotic tactile sensing', 'UbiComp Lab · Advisor Shwetak Patel', 'Sep 2026–', ''],
   ['Capacitive insole sensing for foot pressure', 'UbiComp Lab · Advisor Shwetak Patel', 'Jul–Sep 2026', ''],
   ['Attention and mind wandering in VR classrooms', 'NEWT Lab · Advisor Akshay Gadre', 'Mar 2026–', ''],
-  ['Physical experience builds continual spatial world models', 'NeurIPS 2026 Workshop · accepted', 'May 2026–', '../projects/maze-world-model/'],
-  ['Action representation for spatial generalization in robot world models', 'Submitted to Robotics', '2026', '../projects/action-representation/'],
+  ['Physical experience builds continual spatial world models', 'NeurIPS 2026 Workshop · accepted', 'May 2026–', 'projects/maze-world-model/index.html'],
+  ['Action representation for spatial generalization in robot world models', 'arXiv preprint', '2026', 'projects/action-representation/index.html'],
   ['Temporal safety verification for learned world models', 'Advisor Luyao Niu', 'Apr 2026–', '']
 ];
 document.getElementById('rl').innerHTML = R.map(([t, w, d, h]) =>

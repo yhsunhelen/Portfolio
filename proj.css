@@ -1,0 +1,36 @@
+/* Minimal project pages — matches the homepage. */
+.pt{max-width:1120px;margin:0 auto;padding:22px max(4vw,18px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.pt a{text-decoration:none;color:var(--mute)}.pt a:hover{color:var(--ink)}
+.pt .nm{font:600 18px "Schibsted Grotesk",sans-serif;color:var(--ink)}
+.pt nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.c7{max-width:720px;margin:0 auto;padding:0 max(4vw,18px)}
+.c11{max-width:1120px;margin:0 auto;padding:0 max(4vw,18px)}
+.hd{padding-top:clamp(32px,5vw,64px)}
+.hd .lb{font-size:15px;color:var(--mute)}
+.hd h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.025em;margin-top:8px}
+.hd .le{font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin-top:18px}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:28px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+.mt dt{color:var(--mute)}.mt dd{margin:2px 0 0}
+.hr{margin-top:clamp(32px,5vw,56px)}
+.hr img,.hr video{width:100%;display:block;border-radius:2px;background:var(--bg2);max-height:min(72vh,620px);object-fit:cover}
+.sc{padding-top:clamp(40px,5vw,64px)}
+.sc h2{font-size:20px;font-weight:600;margin-bottom:10px}
+.sc p+p{margin-top:12px}
+.sc ol,.sc ul{padding-left:20px;margin:12px 0 0}.sc li+li{margin-top:6px}
+.fg{margin:24px 0 0}
+.fg img{width:100%;display:block;border-radius:2px;background:var(--bg2)}
+.fg figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.rw{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;align-items:end}
+.rw img{aspect-ratio:var(--ar,auto);object-fit:cover}
+@media(max-width:620px){.rw{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}}
+.qt{margin-top:16px;padding-left:16px;border-left:2px solid var(--acc);color:var(--ink)}
+.lk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:15px}.lk a{color:var(--acc)}
+.en{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(56px,7vw,96px);padding:22px 0 40px;border-top:1px solid var(--line);font-size:15px}
+.en a{color:var(--acc);text-decoration:none;font-weight:500}
+.en.c7{margin-inline:auto}
+.fg.c7,.fg.c11{margin-inline:auto}
+.art{display:block;cursor:zoom-in}
+.art img{height:auto}
+.fg figcaption a{color:var(--acc);white-space:nowrap}
+.hd + .fg{margin-top:40px}
+@media(min-width:1120px){.c7,.c11{padding-inline:36px}}

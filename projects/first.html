@@ -4,92 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIRST — Yuhang Sun</title>
-<meta name="claude:search" content="A project page for FIRST, a tactile learning board for visually impaired children that uses NFC-tagged modules and spoken guidance. It covers the brief, team and role, design principles, the touch to recognition to audio loop as a clickable step list, the electronics prototype, and next steps. Plain white single-column layout with one blue accent.">
+<meta name="claude:search" content="Minimal project page for FIRST, a tactile NFC learning board for visually impaired children (undergraduate thesis).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../simple.css">
-<style>
-.loop{margin-top:22px;border:1px solid var(--line);border-radius:4px;padding:18px}
-.loop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:s}
-.loop li{margin:0}
-.loop button{width:100%;min-height:72px;text-align:left;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;counter-increment:s}
-.loop button::before{content:counter(s);display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
-.loop button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.loop button[aria-pressed=true]::before{color:#dbe3ff}
-.loop .cap{margin-top:14px;min-height:3em;color:var(--mute)}
-@media(max-width:720px){.loop ol{grid-template-columns:minmax(0,1fr)}.loop button{min-height:48px}}
-</style>
+<link rel="stylesheet" href="../proj.css">
 </head>
 <body>
-<nav class="top2" aria-label="Main"><a class="mk" href="../index.html">Yuhang Sun</a><span><a href="../index.html#research">Research</a><a href="../index.html#work">Projects</a><a href="../index.html#about">About</a></span></nav>
-
+<header class="pt"><a class="nm" href="../index.html">Yuhang Sun</a><nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#work">Design &amp; Engineering</a><a href="https://yhsunhelen.github.io/yhsun.github.io/SYH_CV.pdf">CV</a></nav></header>
 <main>
-<header class="col ph">
-  <p class="lab">Undergraduate thesis · Wuhan University · 2025</p>
-  <h1>FIRST</h1>
-  <p class="meta">Team of three · My role: NFC sensing, content mapping, audio and voice integration</p>
-  <dl class="sum">
-    <div><dt>Brief</dt><dd>Design a learning tool for visually impaired children that works through touch and sound, without a screen.</dd></div>
-    <div><dt>What we made</dt><dd>A tactile board with removable shape modules; each carries an NFC tag, and placing it triggers spoken confirmation and learning content.</dd></div>
-    <div><dt>Outcome</dt><dd>A working prototype with a repeatable touch → recognition → audio loop, informed by interviews, and a modular structure for adding new content.</dd></div>
-  </dl>
-</header>
-
-<div class="wide hero"><img src="../assets/fi/board.webp" alt="FIRST board in pastel colours with raised shape modules, Braille labels, and themed module sets around it" style="object-position:55% 50%"></div>
-
-<div class="col">
-  <section class="s">
-    <h2>Most learning interfaces assume sight.</h2>
-    <p>FIRST explores how touch and sound can form a direct learning loop for visually impaired children. We interviewed people around this need before designing. <span class="tag">interviewees and findings to be added</span></p>
-    <div class="rows">
-      <div><b>Tactile first</b><span>Shapes, textures, and Braille labels make the board legible through touch.</span></div>
-      <div><b>Immediate response</b><span>Audio confirms each recognized module and introduces its content.</span></div>
-      <div><b>Expandable</b><span>Mapping each tag's ID to content lets new modules and themed sets be added.</span></div>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2>One placement, one short loop of recognition and speech.</h2>
-    <p>Tap through the loop the board runs every time a child places a module.</p>
-    <div class="loop">
-      <ol id="steps"></ol>
-      <p class="cap" id="scap" aria-live="polite"></p>
-    </div>
-    <figure><img src="../assets/fi/built.webp" alt="Annotated board: voice assistant button, volume dial, Braille power switch, microphone, module recognition area, confirmation button, tactile zone indicator; with the tactile shape and material sets" loading="lazy"><figcaption>Board layout and the tactile module sets.</figcaption></figure>
-  </section>
-
-  <section class="s">
-    <h2>From breadboard to board.</h2>
-    <p>I built the NFC sensing loop, the ID-to-content mapping, audio playback, and voice guidance. The board also has direct physical controls, so the core experience works without the companion app.</p>
-    <figure><img src="../assets/fi/proto.webp" alt="Hands testing the white prototype board and a tagged module wired to an Arduino and speaker" loading="lazy"><figcaption>Electronics and sensing prototype.</figcaption></figure>
-    <figure><img src="../assets/fi/diagram.webp" alt="System diagram connecting the tactile-auditory loop, companion app, and optional voice interaction" loading="lazy"><figcaption>System architecture.</figcaption></figure>
-    <p class="note">NFC recognition succeeded in every bench test; number of reads tested <span class="tag">to be added</span></p>
-  </section>
-
-  <section class="s">
-    <h2>Next: testing with caregivers and children</h2>
-    <p>The next step is caregiver-assisted testing focused on recognition errors, repeated reads, and how clear the spoken guidance is, to see which interactions stay reliable outside a controlled demo.</p>
-  </section>
-
-  <nav class="endnav" aria-label="More projects"><a href="bloomtimer.html">← BloomTimer</a><a href="safebeat.html">SafeBeat →</a></nav>
-</div>
+<div class="c7 hd"><p class="lb">Accessible learning · Undergraduate thesis, Wuhan University · 2025</p><h1>FIRST</h1>
+<p class="le">Two stars can have the same outline and feel entirely different. FIRST is a tactile learning board that lets children with visual impairments explore a shape with their hands, then hear what they have found.</p>
+<dl class="mt"><div><dt>My role</dt><dd>NFC recognition, audio playback and voice guidance</dd></div><div><dt>Team</dt><dd>Three students</dd></div><div><dt>Prototype</dt><dd>Arduino Uno, PN532, DFPlayer Mini</dd></div></dl></div>
+<div class="c11 hr"><img src="../assets/fi/board.webp" alt="A mint green board with a square, triangle, star and circle in four recessed spaces"></div>
+<section class="c7 sc"><h2>Finding the controls by touch</h2><p>The board has four recessed spaces in a two-by-two grid. A raised ripple marks the center of each empty space. A child can follow the rim with a finger, find the center and set a tile down. A pair of triangular buttons between the spaces lets the child confirm a choice.</p></section>
+<figure class="fg c11"><div class="rw" style="--n:2"><a class="art" href="../assets/fi/wells.png"><img src="../assets/fi/wells.png" alt="Raised concentric ripples in each space and the central buttons" loading="lazy"></a><a class="art" href="../assets/fi/controls.png"><img src="../assets/fi/controls.png" alt="Voice button, volume dial and power switch at the top of the board" loading="lazy"></a></div><figcaption>The spaces have raised borders. A separate strip along the top groups the voice button, volume dial and Braille-marked power switch.</figcaption></figure>
+<section class="c7 sc"><h2>Separating shape from texture</h2><p>The basic set includes circles, stars, squares and triangles. Each outline comes in four surface variations. A child can trace a star’s points, then run a finger across the face to compare dots with ridges. Keeping the outline the same makes it possible to ask a second question about texture.</p></section>
+<figure class="fg c7">
+  <a class="art" href="../assets/fi/textures.jpeg" aria-label="Open full size: Sixteen tiles arranged in four columns by shape and four rows by surface"><img src="../assets/fi/textures.jpeg" alt="Sixteen tiles arranged in four columns by shape and four rows by surface" loading="lazy" decoding="async"></a>
+  <figcaption>The basic set. Compare textures down a column or shapes across a row. <a href="../assets/fi/textures.jpeg">View full size ↗</a></figcaption>
+</figure>
+<section class="c7 sc"><h2>From exploration to a listening game</h2><p>In the first activity, a child chooses a tile. Placing it on the board starts a short spoken description. A square might introduce itself by comparing its four equal sides to a biscuit.</p><p>In a matching activity, the order reverses. The board describes a shape first. The child searches the set by touch, places a tile and confirms the choice. A story can give that search a purpose. When a rabbit gets hurt, the child looks for the first-aid tile.</p></section>
+<figure class="fg c11"><div class="rw" style="--n:2"><a class="art" href="../assets/fi/pair.png"><img src="../assets/fi/pair.png" alt="Two stars with different surface patterns placed side by side vertically" loading="lazy"></a><a class="art" href="../assets/fi/story.png"><img src="../assets/fi/story.png" alt="A rabbit, triangle and first-aid tile on the board" loading="lazy"></a></div><figcaption>Two proposed activities. Compare a pair of stars, then use the same board to respond to a story.</figcaption></figure>
+<figure class="fg c7">
+  <a class="art" href="../assets/fi/themes.png" aria-label="Open full size: Themed tiles with raised symbols of a rabbit, a first-aid cross, fruit and facial expressions"><img src="../assets/fi/themes.png" alt="Themed tiles with raised symbols of a rabbit, a first-aid cross, fruit and facial expressions" loading="lazy" decoding="async"></a>
+  <figcaption>Themed sets add raised images and Braille to a common square base. <a href="../assets/fi/themes.png">View full size ↗</a></figcaption>
+</figure>
+<section class="c7 sc"><h2>How a tile gets a voice</h2><p>I linked each NFC tag’s unique ID to a recording. When the PN532 reader detects a tag, the Arduino Uno looks up the corresponding track and tells a DFPlayer Mini to play it from a microSD card. A speaker gives the child an audible response. Changing the recording associated with a tile lets the same piece introduce a different lesson.</p></section>
+<figure class="fg c7">
+  <a class="art" href="../assets/fi/proto.webp" aria-label="Open full size: Hands testing the physical board with the NFC reader and audio circuit"><img src="../assets/fi/proto.webp" alt="Hands testing the physical board with the NFC reader and audio circuit" loading="lazy" decoding="async"></a>
+  <figcaption>Bench prototype and placement tests. <a href="../assets/fi/proto.webp">View full size ↗</a></figcaption>
+</figure>
+<section class="c7 sc"><h2>Where the prototype stands</h2><p>I also worked on voice guidance. The diagram separates the tag reader and recorded audio from the voice assistant and companion app. The prototype still needed a connected computer.</p></section>
+<figure class="fg c11">
+  <a class="art" href="../assets/fi/diagram.webp" aria-label="Open full size: Diagram of NFC recognition, audio playback, speech processing and the companion app"><img src="../assets/fi/diagram.webp" alt="Diagram of NFC recognition, audio playback, speech processing and the companion app" loading="lazy" decoding="async"></a>
+  <figcaption>System architecture. The voice assistant handles spoken questions separately from tile recognition. <a href="../assets/fi/diagram.webp">View full size ↗</a></figcaption>
+</figure>
+<section class="c7 sc"><h2>What we tested</h2><p>In a preliminary campus trial, participants covered their eyes and tried to locate a space, place a tile and listen for a response. This helped us check the placement and playback sequence. We still need to test with children with visual impairments and their caregivers to learn which textures they can distinguish and how much spoken guidance they need.</p></section>
+<nav class="en c7" aria-label="More work"><a href="safebeat.html">← SafeBeat</a><a href="bloomtimer.html">BloomTimer →</a></nav>
 </main>
 
-<script>
-{
-const S = [
-  ['Select a module', 'The child picks a tactile module and feels its shape, texture, and Braille label.'],
-  ['Read the tag', 'Placing it on the recognition area lets the NFC reader pick up the module’s tag ID.'],
-  ['Match the content', 'The ID is looked up in a table that links each module to its learning content.'],
-  ['Speak', 'The board plays a confirmation and then the guidance for that module.'],
-  ['Go further', 'Voice questions and stories extend the lesson through the voice assistant.']
-];
-const ol = document.getElementById('steps'), cap = document.getElementById('scap');
-const show = i => { [...ol.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); cap.textContent = S[i][1]; };
-S.forEach((s, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; b.addEventListener('click', () => show(i)); li.appendChild(b); ol.appendChild(li); });
-show(0);
-}
-</script>
 </body>
 </html>
